@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flutter Docs — Code + Live UI Scenarios</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">F</div>
+      <div>
+        <h1>Flutter Docs</h1>
+        <span>Code + Live UI Previews</span>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Filter topics (e.g. map, pop, form)..." />
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="#loops-lists"><span class="nav-num">1</span>Loops, Map &amp; Lists</a></li>
+      <li><a href="#stateless-stateful"><span class="nav-num">2</span>Stateless vs Stateful</a></li>
+      <li><a href="#state-functions"><span class="nav-num">3</span>Update State &amp; Getters</a></li>
+      <li><a href="#drilling-callbacks"><span class="nav-num">4</span>Prop Drilling &amp; Callbacks</a></li>
+      <li><a href="#navigation"><span class="nav-num">5</span>Navigation &amp; IndexedStack</a></li>
+      <li><a href="#forms-validation"><span class="nav-num">6</span>Forms &amp; Validation</a></li>
+      <li><a href="#models-widgets"><span class="nav-num">7</span>Models, Enums &amp; Dismissible</a></li>
+      <li><a href="#modal-bottom-sheet"><span class="nav-num">8</span>showModalBottomSheet</a></li>
+    </ul>
+
+    <div class="sidebar-footer">
+      Built from your actual Dart/Flutter folders (<code>w3</code> &ndash; <code>w13</code>).
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <header class="hero">
+      <span class="hero-badge">Dart &amp; Flutter Visual Reference</span>
+      <h2>Flutter Docs</h2>
+      <p>
+        Every card pairs your <strong>real coursework Dart code</strong> with a <strong>live interactive UI scenario</strong> so you can see and click how each Flutter pattern behaves.
+      </p>
+      <div class="folder-tags">
+        <span class="folder-tag">w3</span>
+        <span class="folder-tag">w6_practice</span>
+        <span class="folder-tag">w7_practice</span>
+        <span class="folder-tag">w8_practice</span>
+        <span class="folder-tag">w10</span>
+        <span class="folder-tag">w12</span>
+        <span class="folder-tag">w13_practice_test</span>
+      </div>
+    </header>
+
+    <!-- 1. LOOPS, MAP & LISTS -->
+    <section id="loops-lists" class="section">
+      <div class="section-header">
+        <h3>1. Loops, Map, Entries &amp; Lists</h3>
+        <span class="section-tag">Rendering Lists</span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">3 Ways to Render a List in children: []</span>
+            <span class="card-source">w8_practice / EX-1</span>
+          </div>
+          <p class="card-desc">
+            Use a <strong>collection <code>for</code></strong>, <strong><code>.map()</code> with spread <code>...</code></strong>, or a <strong>helper function</strong> returning <code>List&lt;Widget&gt;</code>.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Real UI Output <span>Rendered ListView</span></div>
+            <div class="preview-stage">
+              <div style="font-weight:700;font-size:13px;margin-bottom:2px;">Method 1: Loop in Array</div>
+              <div style="font-size:13px;color:#475569;margin-bottom:8px;">red &bull; blue &bull; green</div>
+              <div style="font-weight:700;font-size:13px;margin-bottom:2px;">Method 2: Map (...colors.map)</div>
+              <div style="font-size:13px;color:#475569;margin-bottom:8px;">red &bull; blue &bull; green</div>
+              <div style="font-weight:700;font-size:13px;margin-bottom:2px;">Method 3: Dedicated Function (...getItem())</div>
+              <div style="font-size:13px;color:#475569;">red &bull; blue &bull; green</div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="ty">List</span>&lt;<span class="ty">String</span>&gt; colors = [<span class="str">"red"</span>, <span class="str">"blue"</span>, <span class="str">"green"</span>];
+
+<span class="ty">List</span>&lt;<span class="ty">Widget</span>&gt; <span class="fn">getItem</span>() =&gt; [...colors.<span class="fn">map</span>((item) =&gt; <span class="ty">Text</span>(item))];
+
+<span class="ty">ListView</span>(
+  children: [
+    <span class="cm">// 1. Collection for loop</span>
+    <span class="kw">for</span> (<span class="kw">var</span> i = <span class="num">0</span>; i &lt; colors.length; i++) <span class="ty">Text</span>(colors[i]),
+
+    <span class="cm">// 2. .map() + spread (...)</span>
+    ...colors.<span class="fn">map</span>((item) =&gt; <span class="ty">Text</span>(item)).<span class="fn">toList</span>(),
+
+    <span class="cm">// 3. Spread helper function</span>
+    ...<span class="fn">getItem</span>(),
+  ],
+)</code></pre>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">.asMap().entries.map() &amp; ListView.builder</span>
+            <span class="card-source">w12 / classrooms.dart</span>
+          </div>
+          <p class="card-desc">
+            Use <code>.asMap().entries.map()</code> when you need both <strong>index + item</strong>, or <code>ListView.builder</code> for scrollable dynamic lists.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Real UI Output <span>ListView.builder</span></div>
+            <div class="preview-stage" style="padding:8px;">
+              <div class="fl-screen">
+                <div class="fl-appbar">Classrooms</div>
+                <div class="fl-tile"><div class="fl-tile-left"><span class="fl-icon">📚</span><span>Flutter – Group 1</span></div><span>›</span></div>
+                <div class="fl-tile"><div class="fl-tile-left"><span class="fl-icon">📚</span><span>Algorithms – Group 7</span></div><span>›</span></div>
+                <div class="fl-tile"><div class="fl-tile-left"><span class="fl-icon">📚</span><span>Web Dev – Group 3</span></div><span>›</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="cm">// Index + Value with .asMap().entries.map()</span>
+...items.<span class="fn">asMap</span>().entries.<span class="fn">map</span>((e) =&gt; <span class="ty">Text</span>(<span class="str">'${e.key}: ${e.value}'</span>)),
+
+<span class="cm">// Lazy scrollable list with ListView.builder</span>
+<span class="ty">ListView</span>.<span class="fn">builder</span>(
+  itemCount: classrooms.length,
+  itemBuilder: (context, index) {
+    <span class="kw">final</span> classroom = classrooms[index];
+    <span class="kw">return</span> <span class="ty">ListTile</span>(
+      leading: <span class="kw">const</span> <span class="ty">Icon</span>(<span class="ty">Icons</span>.class_),
+      title: <span class="ty">Text</span>(classroom),
+      trailing: <span class="kw">const</span> <span class="ty">Icon</span>(<span class="ty">Icons</span>.chevron_right),
+    );
+  },
+)</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. STATELESS VS STATEFUL -->
+    <section id="stateless-stateful" class="section">
+      <div class="section-header">
+        <h3>2. StatelessWidget vs StatefulWidget</h3>
+        <span class="section-tag">Widget Lifecycle</span>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>StatelessWidget</th>
+              <th>StatefulWidget</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Mutable State?</strong></td>
+              <td>No &mdash; all fields must be <code>final</code></td>
+              <td>Yes &mdash; mutable fields live in the <code>State&lt;T&gt;</code> class</td>
+            </tr>
+            <tr>
+              <td><strong>Rebuilds when?</strong></td>
+              <td>Only when parent passes new props</td>
+              <td>When <code>setState(() { ... })</code> is called or parent rebuilds</td>
+            </tr>
+            <tr>
+              <td><strong>Access props</strong></td>
+              <td>Directly: <code>title</code></td>
+              <td>Via <code>widget</code>: <code>widget.title</code></td>
+            </tr>
+            <tr>
+              <td><strong>Lifecycle hooks</strong></td>
+              <td>Only <code>build()</code></td>
+              <td><code>initState()</code>, <code>build()</code>, <code>dispose()</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">StatelessWidget: CustomButton</span>
+            <span class="card-source">w6_practice / ex-2</span>
+          </div>
+          <p class="card-desc">
+            Immutable UI component with <code>required</code> props and default <code>position = Position.left</code>.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Real UI Output <span>Static Props</span></div>
+            <div class="preview-stage">
+              <div class="fl-custom-btn" style="background:#2196f3;">✓ <span>Submit</span></div>
+              <div class="fl-custom-btn" style="background:#4caf50;margin-bottom:0;"><span>Time</span> ⏱</div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="kw">class</span> <span class="ty">CustomButton</span> <span class="kw">extends</span> <span class="ty">StatelessWidget</span> {
+  <span class="cm">// 1. Constructor: receive props from parent</span>
+  <span class="kw">const</span> <span class="ty">CustomButton</span>({
+    <span class="kw">super</span>.key,
+    <span class="kw">required</span> <span class="kw">this</span>.label,
+    <span class="kw">required</span> <span class="kw">this</span>.color,
+    <span class="kw">required</span> <span class="kw">this</span>.icon,
+    <span class="kw">this</span>.position = <span class="ty">Position</span>.left, <span class="cm">// optional with default</span>
+  });
+
+  <span class="cm">// 2. Immutable fields (must be final in StatelessWidget)</span>
+  <span class="kw">final</span> <span class="ty">String</span> label;
+  <span class="kw">final</span> <span class="ty">Color</span> color;
+  <span class="kw">final</span> <span class="ty">IconData</span> icon;
+  <span class="kw">final</span> <span class="ty">Position</span> position;
+
+  <span class="cm">// 3. build(): returns the UI tree using those fields</span>
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">Container</span>(
+      height: <span class="num">60</span>,
+      padding: <span class="kw">const</span> <span class="ty">EdgeInsets</span>.<span class="fn">symmetric</span>(horizontal: <span class="num">20</span>),
+      decoration: <span class="ty">BoxDecoration</span>(
+        color: color,
+        borderRadius: <span class="ty">BorderRadius</span>.<span class="fn">circular</span>(<span class="num">16</span>),
+      ),
+      child: <span class="ty">Row</span>(
+        mainAxisAlignment: <span class="ty">MainAxisAlignment</span>.center,
+        children: position == <span class="ty">Position</span>.left
+            ? [<span class="ty">Icon</span>(icon, color: <span class="ty">Colors</span>.white), <span class="kw">const</span> <span class="ty">SizedBox</span>(width: <span class="num">12</span>), <span class="ty">Text</span>(label)]
+            : [<span class="ty">Text</span>(label), <span class="kw">const</span> <span class="ty">SizedBox</span>(width: <span class="num">12</span>), <span class="ty">Icon</span>(icon, color: <span class="ty">Colors</span>.white)],
+      ),
+    );
+  }
+}
+
+<span class="cm">// 4. WHERE TO USE IT: inside any parent's Column/Scaffold body</span>
+<span class="ty">CustomButton</span>(label: <span class="str">'Submit'</span>, color: <span class="ty">Colors</span>.blue, icon: <span class="ty">Icons</span>.check)</code></pre>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">StatefulWidget: ProductCard (Try clicking!)</span>
+            <span class="card-source">w7_practice / ex-4</span>
+          </div>
+          <p class="card-desc">
+            Uses <code>initState()</code> to copy <code>widget.initialQuantity</code>, then updates quantity (1&ndash;10) and favorite state.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Interactive UI <span>Click &minus; / + / ♥</span></div>
+            <div class="preview-stage">
+              <div class="fl-card">
+                <div class="fl-row">
+                  <div>
+                    <div style="font-weight:700;font-size:15px;">Flutter Course</div>
+                    <div style="font-size:12.5px;color:#64748b;">Learn Flutter development</div>
+                  </div>
+                  <button class="fl-heart" id="prodFavBtn" title="Toggle favorite">♡</button>
+                </div>
+                <div class="fl-qty-row">
+                  <button class="fl-icon-btn" id="qtyDec">−</button>
+                  <strong id="qtyVal" style="font-size:18px;min-width:24px;text-align:center;">2</strong>
+                  <button class="fl-icon-btn" id="qtyInc">+</button>
+                </div>
+                <div class="fl-status" id="qtyMsg" style="text-align:center;">In stock</div>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="cm">// PART A: Widget class (holds immutable props from parent)</span>
+<span class="kw">class</span> <span class="ty">ProductCard</span> <span class="kw">extends</span> <span class="ty">StatefulWidget</span> {
+  <span class="kw">final</span> <span class="ty">String</span> title;
+  <span class="kw">final</span> <span class="kw">int</span> initialQuantity;
+
+  <span class="kw">const</span> <span class="ty">ProductCard</span>({
+    <span class="kw">super</span>.key,
+    <span class="kw">required</span> <span class="kw">this</span>.title,
+    <span class="kw">required</span> <span class="kw">this</span>.initialQuantity,
+  });
+
+  @override
+  <span class="ty">State</span>&lt;<span class="ty">ProductCard</span>&gt; <span class="fn">createState</span>() =&gt; <span class="ty">_ProductCardState</span>();
+}
+
+<span class="cm">// PART B: State class (holds mutable state + logic + build)</span>
+<span class="kw">class</span> <span class="ty">_ProductCardState</span> <span class="kw">extends</span> <span class="ty">State</span>&lt;<span class="ty">ProductCard</span>&gt; {
+  <span class="kw">late</span> <span class="kw">int</span> quantity;
+  <span class="kw">bool</span> isFavorite = <span class="kw">false</span>;
+
+  <span class="cm">// Runs ONCE before first build() — use to read widget.props</span>
+  @override
+  <span class="kw">void</span> <span class="fn">initState</span>() {
+    <span class="kw">super</span>.<span class="fn">initState</span>();
+    quantity = widget.initialQuantity;
+  }
+
+  <span class="cm">// Computed getter</span>
+  <span class="ty">String</span> <span class="kw">get</span> message =&gt;
+      quantity == <span class="num">1</span> ? <span class="str">'Only one item'</span> : (quantity == <span class="num">10</span> ? <span class="str">'Maximum reached'</span> : <span class="str">'In stock'</span>);
+
+  <span class="cm">// State update methods</span>
+  <span class="kw">void</span> <span class="fn">increaseQuantity</span>() =&gt; <span class="fn">setState</span>(() { <span class="kw">if</span> (quantity &lt; <span class="num">10</span>) quantity++; });
+  <span class="kw">void</span> <span class="fn">decreaseQuantity</span>() =&gt; <span class="fn">setState</span>(() { <span class="kw">if</span> (quantity &gt; <span class="num">1</span>) quantity--; });
+  <span class="kw">void</span> <span class="fn">toggleFavorite</span>() =&gt; <span class="fn">setState</span>(() =&gt; isFavorite = !isFavorite);
+
+  <span class="cm">// Re-runs every time setState() is called</span>
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">Column</span>(
+      mainAxisSize: <span class="ty">MainAxisSize</span>.min,
+      children: [
+        <span class="ty">Row</span>(
+          mainAxisAlignment: <span class="ty">MainAxisAlignment</span>.spaceBetween,
+          children: [
+            <span class="ty">Text</span>(widget.title), <span class="cm">// access prop via widget.</span>
+            <span class="ty">IconButton</span>(
+              onPressed: toggleFavorite,
+              icon: <span class="ty">Icon</span>(isFavorite ? <span class="ty">Icons</span>.favorite : <span class="ty">Icons</span>.favorite_border),
+            ),
+          ],
+        ),
+        <span class="ty">Row</span>(
+          mainAxisAlignment: <span class="ty">MainAxisAlignment</span>.center,
+          children: [
+            <span class="ty">IconButton</span>(onPressed: decreaseQuantity, icon: <span class="kw">const</span> <span class="ty">Icon</span>(<span class="ty">Icons</span>.remove)),
+            <span class="ty">Text</span>(<span class="str">'$quantity'</span>),
+            <span class="ty">IconButton</span>(onPressed: increaseQuantity, icon: <span class="kw">const</span> <span class="ty">Icon</span>(<span class="ty">Icons</span>.add)),
+          ],
+        ),
+        <span class="ty">Text</span>(message),
+      ],
+    );
+  }
+}</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. UPDATE STATE & FUNCTIONS -->
+    <section id="state-functions" class="section">
+      <div class="section-header">
+        <h3>3. Updating State, Functions &amp; Computed Getters</h3>
+        <span class="section-tag">setState()</span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">Toggle Button + Computed Getters (Try clicking!)</span>
+            <span class="card-source">w7_practice / ex-1</span>
+          </div>
+          <p class="card-desc">
+            Store only <code>bool isSelected</code>. Let getters compute <code>text</code>, <code>buttonColor</code>, and <code>textColor</code> automatically!
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Interactive UI <span>Click button to toggle</span></div>
+            <div class="preview-stage">
+              <button class="fl-toggle-btn" id="toggleDemoBtn">Not Selected</button>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="kw">class</span> <span class="ty">_ButtonSelectedState</span> <span class="kw">extends</span> <span class="ty">State</span>&lt;<span class="ty">ButtonSelected</span>&gt; {
+  <span class="cm">// 1. State variable</span>
+  <span class="kw">bool</span> isSelected = <span class="kw">false</span>;
+
+  <span class="cm">// 2. Computed getters (recalculate automatically on rebuild)</span>
+  <span class="ty">String</span> <span class="kw">get</span> text =&gt; isSelected ? <span class="str">'Selected'</span> : <span class="str">'Not Selected'</span>;
+  <span class="ty">Color</span> <span class="kw">get</span> buttonColor =&gt; isSelected ? <span class="ty">Colors</span>.blue[<span class="num">500</span>]! : <span class="ty">Colors</span>.blue[<span class="num">50</span>]!;
+  <span class="ty">Color</span> <span class="kw">get</span> textColor =&gt; isSelected ? <span class="ty">Colors</span>.white : <span class="ty">Colors</span>.black;
+
+  <span class="cm">// 3. Event handler</span>
+  <span class="kw">void</span> <span class="fn">toggleButtonSelection</span>() {
+    <span class="fn">setState</span>(() {
+      isSelected = !isSelected;
+    });
+  }
+
+  <span class="cm">// 4. WHERE IT IS USED: inside build()</span>
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">ElevatedButton</span>(
+      onPressed: toggleButtonSelection, <span class="cm">// pass function reference</span>
+      style: <span class="ty">ElevatedButton</span>.<span class="fn">styleFrom</span>(
+        backgroundColor: buttonColor,
+        foregroundColor: textColor,
+      ),
+      child: <span class="ty">Text</span>(text),
+    );
+  }
+}</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. PROP DRILLING & CALLBACKS -->
+    <section id="drilling-callbacks" class="section">
+      <div class="section-header">
+        <h3>4. Lifting State &amp; Prop Drilling (Callbacks)</h3>
+        <span class="section-tag">Parent &harr; Child</span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">Favorite Jokes: Only One Active at a Time (Try clicking!)</span>
+            <span class="card-source">w8_practice / EX-4</span>
+          </div>
+          <p class="card-desc">
+            Parent (<code>JokeList</code>) stores <code>bestJokeIndex</code> and passes <code>isFavorite</code> + <code>onFavoriteClick</code> down to each <code>FavoriteCard</code>.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Interactive UI <span>Click any ♥ — only 1 can be active</span></div>
+            <div class="preview-stage" style="padding:8px;">
+              <div class="fl-screen" id="jokeDemo">
+                <div class="fl-appbar green">Favorite Jokes</div>
+                <div class="fl-tile" data-joke="0">
+                  <div>
+                    <div style="font-weight:700;color:#4caf50;">Why do programmers prefer dark mode?</div>
+                    <div style="font-size:12px;color:#64748b;">Because light attracts bugs.</div>
+                  </div>
+                  <button class="fl-heart" data-joke-btn="0">♡</button>
+                </div>
+                <div class="fl-tile" data-joke="1">
+                  <div>
+                    <div style="font-weight:700;color:#4caf50;">What is a Flutter dev's favorite snack?</div>
+                    <div style="font-size:12px;color:#64748b;">Widget chips!</div>
+                  </div>
+                  <button class="fl-heart" data-joke-btn="1">♡</button>
+                </div>
+                <div class="fl-tile" data-joke="2">
+                  <div>
+                    <div style="font-weight:700;color:#4caf50;">Why was the Dart code so fast?</div>
+                    <div style="font-size:12px;color:#64748b;">It always hit the bullseye.</div>
+                  </div>
+                  <button class="fl-heart" data-joke-btn="2">♡</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="cm">// PARENT (StatefulWidget): owns shared state + renders list</span>
+<span class="kw">class</span> <span class="ty">_JokeListState</span> <span class="kw">extends</span> <span class="ty">State</span>&lt;<span class="ty">JokeList</span>&gt; {
+  <span class="kw">int</span> bestJokeIndex = -<span class="num">1</span>;
+
+  <span class="kw">void</span> <span class="fn">onFavoriteClick</span>(<span class="kw">int</span> index) {
+    <span class="fn">setState</span>(() {
+      bestJokeIndex = (bestJokeIndex == index) ? -<span class="num">1</span> : index;
+    });
+  }
+
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">ListView</span>(
+      children: [
+        <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; jokesList.length; i++)
+          <span class="ty">FavoriteCard</span>(
+            joke: jokesList[i],
+            isFavorite: bestJokeIndex == i,
+            onFavoriteClick: () =&gt; <span class="fn">onFavoriteClick</span>(i), <span class="cm">// drill callback</span>
+          ),
+      ],
+    );
+  }
+}
+
+<span class="cm">// CHILD (StatelessWidget): receives VoidCallback and calls it on tap</span>
+<span class="kw">class</span> <span class="ty">FavoriteCard</span> <span class="kw">extends</span> <span class="ty">StatelessWidget</span> {
+  <span class="kw">final</span> <span class="ty">Joke</span> joke;
+  <span class="kw">final</span> <span class="kw">bool</span> isFavorite;
+  <span class="kw">final</span> <span class="ty">VoidCallback</span> onFavoriteClick; <span class="cm">// void Function()</span>
+
+  <span class="kw">const</span> <span class="ty">FavoriteCard</span>({
+    <span class="kw">super</span>.key,
+    <span class="kw">required</span> <span class="kw">this</span>.joke,
+    <span class="kw">required</span> <span class="kw">this</span>.isFavorite,
+    <span class="kw">required</span> <span class="kw">this</span>.onFavoriteClick,
+  });
+
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">ListTile</span>(
+      title: <span class="ty">Text</span>(joke.title),
+      subtitle: <span class="ty">Text</span>(joke.description),
+      trailing: <span class="ty">IconButton</span>(
+        onPressed: onFavoriteClick, <span class="cm">// triggers parent's setState!</span>
+        icon: <span class="ty">Icon</span>(isFavorite ? <span class="ty">Icons</span>.favorite : <span class="ty">Icons</span>.favorite_border),
+      ),
+    );
+  }
+}</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. NAVIGATION & INDEXEDSTACK -->
+    <section id="navigation" class="section">
+      <div class="section-header">
+        <h3>5. Navigation: push, pop, MaterialPageRoute &amp; IndexedStack</h3>
+        <span class="section-tag">Routing &amp; Tabs</span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">Navigator.push &amp; pop (Try clicking a classroom!)</span>
+            <span class="card-source">w12 / classrooms.dart</span>
+          </div>
+          <p class="card-desc">
+            Push a new route with <code>MaterialPageRoute</code> and pass arguments. Tap Back to <code>Navigator.pop(context)</code>.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Interactive UI <span>Click an item to push, ← to pop</span></div>
+            <div class="preview-stage" style="padding:8px;">
+              <div class="fl-screen" id="navScreenList">
+                <div class="fl-appbar">Classrooms</div>
+                <div class="fl-tile nav-item" data-room="Flutter – Group 1"><div class="fl-tile-left"><span class="fl-icon">📚</span><span>Flutter – Group 1</span></div><span>›</span></div>
+                <div class="fl-tile nav-item" data-room="Algorithms – Group 7"><div class="fl-tile-left"><span class="fl-icon">📚</span><span>Algorithms – Group 7</span></div><span>›</span></div>
+                <div class="fl-tile nav-item" data-room="Web Dev – Group 3"><div class="fl-tile-left"><span class="fl-icon">📚</span><span>Web Dev – Group 3</span></div><span>›</span></div>
+              </div>
+              <div class="fl-screen hidden" id="navScreenDetail">
+                <div class="fl-appbar">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <button id="navBackBtn" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;">←</button>
+                    <span id="navDetailTitle">Classroom</span>
+                  </div>
+                </div>
+                <div style="background:#4caf50;color:#fff;padding:34px 16px;text-align:center;font-weight:600;" id="navDetailBody">
+                  Classroom Details
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="cm">// SCREEN 1: Classrooms (pushes ClassroomDetails on tap)</span>
+<span class="kw">class</span> <span class="ty">Classrooms</span> <span class="kw">extends</span> <span class="ty">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="ty">Classrooms</span>({<span class="kw">super</span>.key});
+
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">final</span> classrooms = [
+      <span class="str">'Flutter – Group 1'</span>,
+      <span class="str">'Algorithms – Group 7'</span>,
+      <span class="str">'Web Dev – Group 3'</span>,
+    ];
+
+    <span class="kw">return</span> <span class="ty">Scaffold</span>(
+      appBar: <span class="ty">AppBar</span>(title: <span class="kw">const</span> <span class="ty">Text</span>(<span class="str">'Classrooms'</span>)),
+      body: <span class="ty">ListView</span>.<span class="fn">builder</span>(
+        itemCount: classrooms.length,
+        itemBuilder: (context, index) {
+          <span class="kw">final</span> classroom = classrooms[index];
+
+          <span class="kw">return</span> <span class="ty">ListTile</span>(
+            leading: <span class="kw">const</span> <span class="ty">Icon</span>(<span class="ty">Icons</span>.class_),
+            title: <span class="ty">Text</span>(classroom),
+            trailing: <span class="kw">const</span> <span class="ty">Icon</span>(<span class="ty">Icons</span>.chevron_right),
+            onTap: () {
+              <span class="cm">// PUSH: navigate to ClassroomDetails &amp; pass data</span>
+              <span class="ty">Navigator</span>.<span class="fn">push</span>(
+                context,
+                <span class="ty">MaterialPageRoute</span>(
+                  builder: (context) =&gt; <span class="ty">ClassroomDetails</span>(
+                    classroomId: classroom,
+                  ),
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+}
+
+<span class="cm">// SCREEN 2: ClassroomDetails (receives classroomId &amp; pops back)</span>
+<span class="kw">class</span> <span class="ty">ClassroomDetails</span> <span class="kw">extends</span> <span class="ty">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="ty">ClassroomDetails</span>({<span class="kw">super</span>.key, <span class="kw">required</span> <span class="kw">this</span>.classroomId});
+
+  <span class="kw">final</span> <span class="ty">String</span> classroomId;
+
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">Scaffold</span>(
+      appBar: <span class="ty">AppBar</span>(
+        title: <span class="ty">Text</span>(classroomId),
+        <span class="cm">// AppBar automatically adds a Back button that calls Navigator.pop(context)</span>
+      ),
+      body: <span class="ty">Container</span>(
+        color: <span class="ty">Colors</span>.green,
+        child: <span class="ty">Center</span>(
+          child: <span class="ty">Column</span>(
+            mainAxisAlignment: <span class="ty">MainAxisAlignment</span>.center,
+            children: [
+              <span class="ty">Text</span>(<span class="str">'Classroom $classroomId'</span>),
+              <span class="ty">ElevatedButton</span>(
+                onPressed: () =&gt; <span class="ty">Navigator</span>.<span class="fn">pop</span>(context), <span class="cm">// manual pop</span>
+                child: <span class="kw">const</span> <span class="ty">Text</span>(<span class="str">'Go Back'</span>),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">IndexedStack + BottomNavigationBar (Try switching tabs!)</span>
+            <span class="card-source">w13 / club_details.dart</span>
+          </div>
+          <p class="card-desc">
+            <code>IndexedStack</code> keeps all tabs alive. Notice the <strong><code>+</code> icon in AppBar</strong> only appears on the <code>Events</code> tab (collection <code>if</code>).
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Interactive UI <span>Switch tabs below</span></div>
+            <div class="preview-stage" style="padding:8px;">
+              <div class="fl-screen">
+                <div class="fl-appbar">
+                  <span>Flutter Club</span>
+                  <span id="tabAddIcon" class="hidden" style="font-size:18px;font-weight:700;" title="Conditional if (currentTab == 2)">+</span>
+                </div>
+                <div id="tabBody" style="padding:22px 14px;text-align:center;font-size:13.5px;min-height:84px;display:grid;place-items:center;">
+                  Announcements for Flutter Club
+                </div>
+                <div class="fl-bottom-nav">
+                  <button class="fl-nav-item active" data-tab="0">ℹ️ Feed</button>
+                  <button class="fl-nav-item" data-tab="1">👥 Members</button>
+                  <button class="fl-nav-item" data-tab="2">📅 Events</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="kw">class</span> <span class="ty">_ClubDetailsState</span> <span class="kw">extends</span> <span class="ty">State</span>&lt;<span class="ty">ClubDetails</span>&gt; {
+  <span class="kw">int</span> currentTab = <span class="num">0</span>; <span class="cm">// controls BOTH IndexedStack &amp; BottomNavigationBar</span>
+
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">Scaffold</span>(
+      appBar: <span class="ty">AppBar</span>(
+        title: <span class="ty">Text</span>(widget.club.name),
+        actions: [
+          <span class="cm">// Only show '+' when user is on Events tab (index 2)</span>
+          <span class="kw">if</span> (currentTab == <span class="num">2</span>)
+            <span class="ty">IconButton</span>(icon: <span class="kw">const</span> <span class="ty">Icon</span>(<span class="ty">Icons</span>.add), onPressed: addEvent),
+        ],
+      ),
+      body: <span class="ty">IndexedStack</span>(
+        index: currentTab,
+        children: [
+          <span class="ty">Center</span>(child: <span class="ty">Text</span>(<span class="str">'Announcements for ${widget.club.name}'</span>)),
+          <span class="ty">Center</span>(child: <span class="ty">Text</span>(<span class="str">'Members of ${widget.club.name}'</span>)),
+          <span class="ty">ListView</span>.<span class="fn">builder</span>(itemCount: events.length, itemBuilder: ...),
+        ],
+      ),
+      bottomNavigationBar: <span class="ty">BottomNavigationBar</span>(
+        currentIndex: currentTab,
+        onTap: (index) =&gt; <span class="fn">setState</span>(() =&gt; currentTab = index),
+        items: <span class="kw">const</span> [
+          <span class="ty">BottomNavigationBarItem</span>(icon: <span class="ty">Icon</span>(<span class="ty">Icons</span>.info), label: <span class="str">'Feed'</span>),
+          <span class="ty">BottomNavigationBarItem</span>(icon: <span class="ty">Icon</span>(<span class="ty">Icons</span>.people), label: <span class="str">'Members'</span>),
+          <span class="ty">BottomNavigationBarItem</span>(icon: <span class="ty">Icon</span>(<span class="ty">Icons</span>.event), label: <span class="str">'Events'</span>),
+        ],
+      ),
+    );
+  }
+}</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. FORMS & VALIDATION -->
+    <section id="forms-validation" class="section">
+      <div class="section-header">
+        <h3>6. Forms, Controllers &amp; Validation</h3>
+        <span class="section-tag">User Input</span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">EventForm with Validation (Try invalid inputs!)</span>
+            <span class="card-source">w13 / event_form.dart</span>
+          </div>
+          <p class="card-desc">
+            Try typing a title shorter than 5 chars or Max People outside 5&ndash;200 and click <strong>Save</strong> to see <code>validator</code> in action!
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Interactive UI <span>Live Form Validation</span></div>
+            <div class="preview-stage">
+              <div class="fl-card">
+                <div style="font-weight:700;font-size:15px;margin-bottom:10px;">New Event</div>
+                <div class="fl-input-group">
+                  <label>Title (min 5 chars)</label>
+                  <input type="text" id="evTitle" value="Tech Talk" />
+                  <div class="fl-error" id="evTitleErr"></div>
+                </div>
+                <div class="fl-input-group">
+                  <label>Max People (5 to 200)</label>
+                  <input type="number" id="evMax" value="30" />
+                  <div class="fl-error" id="evMaxErr"></div>
+                </div>
+                <div class="fl-input-group">
+                  <label>Category</label>
+                  <select id="evCat">
+                    <option value="workshop">Workshop</option>
+                    <option value="hackathon">Hackathon</option>
+                    <option value="social">Social</option>
+                  </select>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+                  <button class="fl-btn-text" id="evReset">Reset</button>
+                  <button class="fl-btn-primary" id="evSave">Save</button>
+                </div>
+                <div class="fl-status" id="evResult"></div>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="kw">class</span> <span class="ty">_EventFormState</span> <span class="kw">extends</span> <span class="ty">State</span>&lt;<span class="ty">EventForm</span>&gt; {
+  <span class="cm">// 1. Key + Controllers (inside State class)</span>
+  <span class="kw">final</span> _formKey = <span class="ty">GlobalKey</span>&lt;<span class="ty">FormState</span>&gt;();
+  <span class="kw">final</span> _titleController = <span class="ty">TextEditingController</span>(text: <span class="str">'Tech Talk'</span>);
+  <span class="kw">final</span> _maxController = <span class="ty">TextEditingController</span>(text: <span class="str">'30'</span>);
+  <span class="ty">EventCategory</span> _cat = <span class="ty">EventCategory</span>.workshop;
+
+  <span class="cm">// 2. Always dispose controllers when widget closes</span>
+  @override
+  <span class="kw">void</span> <span class="fn">dispose</span>() {
+    _titleController.<span class="fn">dispose</span>();
+    _maxController.<span class="fn">dispose</span>();
+    <span class="kw">super</span>.<span class="fn">dispose</span>();
+  }
+
+  <span class="cm">// 3. Validate &amp; pop result back to showModalBottomSheet</span>
+  <span class="kw">void</span> <span class="fn">save</span>() {
+    <span class="kw">if</span> (_formKey.currentState!.<span class="fn">validate</span>()) {
+      <span class="ty">Navigator</span>.<span class="fn">pop</span>(context, <span class="ty">EventItem</span>(
+        title: _titleController.text,
+        maxPeople: <span class="kw">int</span>.<span class="fn">parse</span>(_maxController.text),
+        cat: _cat,
+      ));
+    }
+  }
+
+  <span class="cm">// 4. WHERE IT IS USED: inside build() -&gt; Form(key: _formKey)</span>
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">Form</span>(
+      key: _formKey,
+      child: <span class="ty">Column</span>(
+        mainAxisSize: <span class="ty">MainAxisSize</span>.min,
+        children: [
+          <span class="ty">TextFormField</span>(
+            controller: _titleController,
+            decoration: <span class="kw">const</span> <span class="ty">InputDecoration</span>(labelText: <span class="str">'Title'</span>),
+            validator: (value) =&gt;
+                (value == <span class="kw">null</span> || value.length &lt; <span class="num">5</span>) ? <span class="str">'Min 5 characters'</span> : <span class="kw">null</span>,
+          ),
+          <span class="ty">TextFormField</span>(
+            controller: _maxController,
+            keyboardType: <span class="ty">TextInputType</span>.number,
+            validator: (value) {
+              <span class="kw">int</span>? n = <span class="kw">int</span>.<span class="fn">tryParse</span>(value ?? <span class="str">''</span>);
+              <span class="kw">return</span> (n == <span class="kw">null</span> || n &lt; <span class="num">5</span> || n &gt; <span class="num">200</span>) ? <span class="str">'Enter 5 to 200'</span> : <span class="kw">null</span>;
+            },
+          ),
+          <span class="ty">DropdownButtonFormField</span>&lt;<span class="ty">EventCategory</span>&gt;(
+            value: _cat,
+            items: <span class="ty">EventCategory</span>.values
+                .<span class="fn">map</span>((c) =&gt; <span class="ty">DropdownMenuItem</span>(value: c, child: <span class="ty">Text</span>(c.name)))
+                .<span class="fn">toList</span>(),
+            onChanged: (v) =&gt; <span class="fn">setState</span>(() =&gt; _cat = v!),
+          ),
+          <span class="ty">ElevatedButton</span>(onPressed: save, child: <span class="kw">const</span> <span class="ty">Text</span>(<span class="str">'Save'</span>)),
+        ],
+      ),
+    );
+  }
+}</code></pre>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">Auth Form: Email, Password Strength &amp; Confirm Password (Try typing!)</span>
+            <span class="card-source">Common Validation Patterns</span>
+          </div>
+          <p class="card-desc">
+            Real-world sign-up validation: <strong>Email regex</strong>, <strong>live Weak / Medium / Strong password meter</strong>, <strong>Confirm Password match</strong>, and <strong>Phone number</strong>.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Interactive UI <span>Type a password to see Weak / Medium / Strong</span></div>
+            <div class="preview-stage">
+              <div class="fl-card">
+                <div style="font-weight:700;font-size:15px;margin-bottom:10px;">Create Account</div>
+                <div class="fl-input-group">
+                  <label>Email</label>
+                  <input type="text" id="authEmail" placeholder="student@university.edu" />
+                  <div class="fl-error" id="authEmailErr"></div>
+                </div>
+                <div class="fl-input-group">
+                  <label>Password (8+ chars, A-Z, 0-9, !@#$)</label>
+                  <input type="password" id="authPw" placeholder="Try: abc -> Abc12345 -> Abc12345!" />
+                  <div class="pw-meter"><div class="pw-meter-bar" id="pwBar"></div></div>
+                  <div class="pw-meter-label" id="pwLabel" style="color:#64748b;">Strength: —</div>
+                  <div class="fl-error" id="authPwErr"></div>
+                </div>
+                <div class="fl-input-group">
+                  <label>Confirm Password</label>
+                  <input type="password" id="authPw2" placeholder="Re-enter password" />
+                  <div class="fl-error" id="authPw2Err"></div>
+                </div>
+                <div class="fl-input-group">
+                  <label>Phone Number (9–10 digits)</label>
+                  <input type="text" id="authPhone" placeholder="012345678" />
+                  <div class="fl-error" id="authPhoneErr"></div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;">
+                  <button class="fl-btn-primary" id="authSubmit">Register</button>
+                </div>
+                <div class="fl-status" id="authResult"></div>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="kw">class</span> <span class="ty">_RegisterFormState</span> <span class="kw">extends</span> <span class="ty">State</span>&lt;<span class="ty">RegisterForm</span>&gt; {
+  <span class="kw">final</span> _formKey = <span class="ty">GlobalKey</span>&lt;<span class="ty">FormState</span>&gt;();
+  <span class="kw">final</span> _emailCtrl = <span class="ty">TextEditingController</span>();
+  <span class="kw">final</span> _pwCtrl = <span class="ty">TextEditingController</span>();
+  <span class="kw">final</span> _confirmCtrl = <span class="ty">TextEditingController</span>();
+
+  <span class="cm">// Simple Validator Functions (outside build)</span>
+  <span class="ty">String</span>? <span class="fn">validateEmail</span>(<span class="ty">String</span>? value) {
+    <span class="kw">if</span> (value == <span class="kw">null</span> || value.isEmpty) <span class="kw">return</span> <span class="str">'Email is required'</span>;
+    <span class="kw">if</span> (!value.<span class="fn">contains</span>(<span class="str">'@'</span>)) <span class="kw">return</span> <span class="str">'Invalid email'</span>;
+    <span class="kw">return</span> <span class="kw">null</span>; <span class="cm">// null = valid</span>
+  }
+
+  <span class="ty">String</span>? <span class="fn">validatePassword</span>(<span class="ty">String</span>? value) {
+    <span class="kw">if</span> (value == <span class="kw">null</span> || value.length &lt; <span class="num">6</span>) <span class="kw">return</span> <span class="str">'Weak: min 6 chars'</span>;
+    <span class="kw">return</span> <span class="kw">null</span>;
+  }
+
+  <span class="ty">String</span>? <span class="fn">validateConfirm</span>(<span class="ty">String</span>? value) {
+    <span class="kw">if</span> (value != _pwCtrl.text) <span class="kw">return</span> <span class="str">'Passwords do not match'</span>;
+    <span class="kw">return</span> <span class="kw">null</span>;
+  }
+
+  <span class="kw">void</span> <span class="fn">onRegister</span>() {
+    <span class="kw">if</span> (_formKey.currentState!.<span class="fn">validate</span>()) {
+      <span class="cm">// All valid!</span>
+    }
+  }
+
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">Form</span>(
+      key: _formKey,
+      child: <span class="ty">Column</span>(
+        children: [
+          <span class="ty">TextFormField</span>(
+            controller: _emailCtrl,
+            decoration: <span class="kw">const</span> <span class="ty">InputDecoration</span>(labelText: <span class="str">'Email'</span>),
+            validator: validateEmail,
+          ),
+          <span class="ty">TextFormField</span>(
+            controller: _pwCtrl,
+            obscureText: <span class="kw">true</span>,
+            decoration: <span class="kw">const</span> <span class="ty">InputDecoration</span>(labelText: <span class="str">'Password'</span>),
+            validator: validatePassword,
+          ),
+          <span class="ty">TextFormField</span>(
+            controller: _confirmCtrl,
+            obscureText: <span class="kw">true</span>,
+            decoration: <span class="kw">const</span> <span class="ty">InputDecoration</span>(labelText: <span class="str">'Confirm Password'</span>),
+            validator: validateConfirm,
+          ),
+          <span class="ty">ElevatedButton</span>(
+            onPressed: onRegister,
+            child: <span class="kw">const</span> <span class="ty">Text</span>(<span class="str">'Register'</span>),
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. MODELS, ENUMS & DISMISSIBLE -->
+    <section id="models-widgets" class="section">
+      <div class="section-header">
+        <h3>7. Models, Enhanced Enums &amp; Dismissible</h3>
+        <span class="section-tag">Data &amp; UX</span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">Dismissible List (Try deleting items!)</span>
+            <span class="card-source">w13 / club_details.dart</span>
+          </div>
+          <p class="card-desc">
+            Wrap a <code>ListTile</code> in <code>Dismissible</code> with a unique <code>ValueKey</code> and remove it inside <code>onDismissed</code>.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Interactive UI <span>Click Delete to simulate swipe</span></div>
+            <div class="preview-stage" style="padding:8px;">
+              <div class="fl-screen" id="dismissList"></div>
+              <div style="text-align:right;margin-top:8px;">
+                <button class="fl-btn-text" id="restoreEvents">↻ Restore Events</button>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="cm">// Inside _ClubDetailsState -&gt; build() -&gt; ListView.builder</span>
+<span class="ty">ListView</span>.<span class="fn">builder</span>(
+  itemCount: events.length,
+  itemBuilder: (context, i) {
+    <span class="kw">final</span> event = events[i];
+
+    <span class="kw">return</span> <span class="ty">Dismissible</span>(
+      key: <span class="ty">ValueKey</span>(event.id), <span class="cm">// MUST be unique per item!</span>
+      background: <span class="ty">Container</span>(
+        color: <span class="ty">Colors</span>.red,
+        alignment: <span class="ty">Alignment</span>.centerRight,
+        padding: <span class="kw">const</span> <span class="ty">EdgeInsets</span>.<span class="fn">only</span>(right: <span class="num">20</span>),
+        child: <span class="kw">const</span> <span class="ty">Icon</span>(<span class="ty">Icons</span>.delete, color: <span class="ty">Colors</span>.white),
+      ),
+      onDismissed: (direction) {
+        <span class="fn">setState</span>(() {
+          events.<span class="fn">removeAt</span>(i); <span class="cm">// remove from state list</span>
+        });
+      },
+      child: <span class="ty">ListTile</span>(
+        leading: <span class="ty">Icon</span>(event.icon),
+        title: <span class="ty">Text</span>(event.title),
+        subtitle: <span class="ty">Text</span>(event.cat.name),
+        trailing: <span class="ty">Text</span>(<span class="str">'${event.maxPeople}'</span>),
+      ),
+    );
+  },
+)</code></pre>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">Model Class &amp; Enhanced Enum (Definition + Where Used)</span>
+            <span class="card-source">w6 &amp; w13</span>
+          </div>
+          <p class="card-desc">
+            Define data once in a <strong>Model</strong> or <strong>Enhanced Enum</strong>, then reuse it in state lists, dropdowns, and widget trees.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Real UI Output <span>EventItem + ButtonDetail.values</span></div>
+            <div class="preview-stage" style="padding:10px;">
+              <div class="fl-screen" style="margin-bottom:10px;">
+                <div class="fl-tile">
+                  <div class="fl-tile-left">
+                    <span class="fl-icon">🔧</span>
+                    <div>
+                      <div style="font-weight:600;">Flutter Workshop</div>
+                      <div style="font-size:11.5px;color:#64748b;">workshop</div>
+                    </div>
+                  </div>
+                  <strong style="font-size:13px;color:#0284c7;">40</strong>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;">
+                <div class="fl-custom-btn" style="background:#2196f3;margin:0;padding:10px;">✓ <span>Submit</span></div>
+                <div class="fl-custom-btn" style="background:#4caf50;margin:0;padding:10px;">⏱ <span>Time</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="cm">// 1. DEFINE Model + Enum (in model/event_item.dart)</span>
+<span class="kw">enum</span> <span class="ty">EventCategory</span> { workshop, hackathon, social }
+
+<span class="kw">class</span> <span class="ty">EventItem</span> {
+  <span class="ty">String</span> id;
+  <span class="ty">String</span> title;
+  <span class="kw">int</span> maxPeople;
+  <span class="ty">EventCategory</span> cat;
+
+  <span class="ty">EventItem</span>({
+    <span class="kw">required</span> <span class="kw">this</span>.title,
+    <span class="kw">required</span> <span class="kw">this</span>.maxPeople,
+    <span class="kw">required</span> <span class="kw">this</span>.cat,
+  }) : id = <span class="ty">DateTime</span>.<span class="fn">now</span>().<span class="fn">toString</span>();
+}
+
+<span class="cm">// WHERE EventItem IS USED:</span>
+<span class="cm">// A) In State list:</span>
+<span class="ty">List</span>&lt;<span class="ty">EventItem</span>&gt; events = [
+  <span class="ty">EventItem</span>(title: <span class="str">'Flutter Workshop'</span>, maxPeople: <span class="num">40</span>, cat: <span class="ty">EventCategory</span>.workshop),
+];
+<span class="cm">// B) In ListTile inside build():</span>
+<span class="ty">ListTile</span>(title: <span class="ty">Text</span>(event.title), subtitle: <span class="ty">Text</span>(event.cat.name))
+
+<span class="cm">// 2. DEFINE Enhanced Enum (with fields)</span>
+<span class="kw">enum</span> <span class="ty">ButtonDetail</span> {
+  submit(<span class="str">'Submit'</span>, <span class="ty">Colors</span>.blue, <span class="ty">Icons</span>.check),
+  time(<span class="str">'Time'</span>, <span class="ty">Colors</span>.green, <span class="ty">Icons</span>.timer);
+
+  <span class="kw">const</span> <span class="ty">ButtonDetail</span>(<span class="kw">this</span>.label, <span class="kw">this</span>.color, <span class="kw">this</span>.icon);
+  <span class="kw">final</span> <span class="ty">String</span> label;
+  <span class="kw">final</span> <span class="ty">Color</span> color;
+  <span class="kw">final</span> <span class="ty">IconData</span> icon;
+}
+
+<span class="cm">// WHERE Enhanced Enum IS USED (loop .values in build()):</span>
+<span class="ty">Column</span>(
+  children: [
+    <span class="kw">for</span> (<span class="kw">final</span> btn <span class="kw">in</span> <span class="ty">ButtonDetail</span>.values)
+      <span class="ty">CustomButton</span>(label: btn.label, color: btn.color, icon: btn.icon),
+  ],
+)</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8. SHOWMODALBOTTOMSHEET -->
+    <section id="modal-bottom-sheet" class="section">
+      <div class="section-header">
+        <h3>8. showModalBottomSheet (Open Sheet &amp; Return Data)</h3>
+        <span class="section-tag">Modals &amp; async/await</span>
+      </div>
+
+      <div class="grid grid-single">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">Open Modal Sheet, Create Item &amp; Return via Navigator.pop (Try clicking +!)</span>
+            <span class="card-source">w13 / club_details.dart</span>
+          </div>
+          <p class="card-desc">
+            Use <code>await showModalBottomSheet&lt;T&gt;()</code> to open a slide-up sheet and receive the created object when the sheet calls <code>Navigator.pop(context, item)</code>.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Interactive UI <span>Click + in the AppBar to open the sheet</span></div>
+            <div class="preview-stage" style="padding:8px;">
+              <div class="fl-screen" style="position:relative;min-height:210px;">
+                <div class="fl-appbar">
+                  <span>Club Events</span>
+                  <button id="openModalBtn" style="background:rgba(255,255,255,0.2);border:none;color:#fff;width:28px;height:28px;border-radius:6px;font-size:18px;font-weight:700;cursor:pointer;">+</button>
+                </div>
+                <div id="modalEventList">
+                  <div class="fl-tile"><div class="fl-tile-left"><span class="fl-icon">🔧</span><span>Flutter Workshop</span></div><span style="font-size:12px;color:#64748b;">40</span></div>
+                  <div class="fl-tile"><div class="fl-tile-left"><span class="fl-icon">💻</span><span>Mini Hackathon</span></div><span style="font-size:12px;color:#64748b;">100</span></div>
+                </div>
+                <!-- Simulated Modal Bottom Sheet -->
+                <div id="modalBackdrop" class="hidden" style="position:absolute;inset:0;background:rgba(15,23,42,0.55);display:flex;align-items:flex-end;">
+                  <div style="background:#fff;width:100%;border-radius:14px 14px 0 0;padding:14px;box-shadow:0 -4px 16px rgba(0,0,0,0.2);">
+                    <div style="font-weight:700;font-size:14px;margin-bottom:8px;">Add New Event (Bottom Sheet)</div>
+                    <div class="fl-input-group" style="margin-bottom:8px;">
+                      <input type="text" id="modalInput" placeholder="e.g. Dart Study Jam" />
+                    </div>
+                    <div style="display:flex;justify-content:flex-end;gap:8px;">
+                      <button class="fl-btn-text" id="modalCancel">Cancel</button>
+                      <button class="fl-btn-primary" id="modalAdd">Save &amp; Pop</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="cm">// 1. PARENT SCREEN: open sheet &amp; await the returned EventItem</span>
+<span class="kw">class</span> <span class="ty">_ClubDetailsState</span> <span class="kw">extends</span> <span class="ty">State</span>&lt;<span class="ty">ClubDetails</span>&gt; {
+  <span class="ty">List</span>&lt;<span class="ty">EventItem</span>&gt; events = [];
+
+  <span class="kw">void</span> <span class="fn">openAddEventModal</span>() <span class="kw">async</span> {
+    <span class="cm">// Pause here until the modal calls Navigator.pop(context, result)</span>
+    <span class="ty">EventItem</span>? result = <span class="kw">await</span> <span class="fn">showModalBottomSheet</span>&lt;<span class="ty">EventItem</span>&gt;(
+      context: context,
+      isScrollControlled: <span class="kw">true</span>, <span class="cm">// allows sheet to resize above keyboard</span>
+      builder: (context) =&gt; <span class="kw">const</span> <span class="ty">EventForm</span>(),
+    );
+
+    <span class="cm">// If user saved (didn't cancel), update state list</span>
+    <span class="kw">if</span> (result != <span class="kw">null</span>) {
+      <span class="fn">setState</span>(() {
+        events.<span class="fn">add</span>(result);
+      });
+    }
+  }
+
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">Scaffold</span>(
+      appBar: <span class="ty">AppBar</span>(
+        title: <span class="kw">const</span> <span class="ty">Text</span>(<span class="str">'Club Events'</span>),
+        actions: [
+          <span class="ty">IconButton</span>(
+            icon: <span class="kw">const</span> <span class="ty">Icon</span>(<span class="ty">Icons</span>.add),
+            onPressed: openAddEventModal, <span class="cm">// triggers modal</span>
+          ),
+        ],
+      ),
+      body: <span class="ty">ListView</span>.<span class="fn">builder</span>(
+        itemCount: events.length,
+        itemBuilder: (context, i) =&gt; <span class="ty">ListTile</span>(title: <span class="ty">Text</span>(events[i].title)),
+      ),
+    );
+  }
+}
+
+<span class="cm">// 2. INSIDE MODAL WIDGET (EventForm): add keyboard padding &amp; pop result</span>
+<span class="ty">Padding</span>(
+  padding: <span class="ty">EdgeInsets</span>.<span class="fn">only</span>(
+    top: <span class="num">20</span>, left: <span class="num">20</span>, right: <span class="num">20</span>,
+    bottom: <span class="ty">MediaQuery</span>.<span class="fn">of</span>(context).viewInsets.bottom + <span class="num">20</span>,
+  ),
+  child: <span class="ty">ElevatedButton</span>(
+    onPressed: () =&gt; <span class="ty">Navigator</span>.<span class="fn">pop</span>(context, newEvent), <span class="cm">// returns result!</span>
+    child: <span class="kw">const</span> <span class="ty">Text</span>(<span class="str">'Save'</span>),
+  ),
+)</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // 1. Copy buttons
+    document.querySelectorAll('.copy-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const code = btn.nextElementSibling.innerText;
+        navigator.clipboard.writeText(code).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => (btn.textContent = 'Copy'), 1400);
+        });
+      });
+    });
+
+    // 2. Live search
+    const searchInput = document.getElementById('searchInput');
+    const cards = document.querySelectorAll('.card');
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      cards.forEach((card) => {
+        card.classList.toggle('hidden', q !== '' && !card.innerText.toLowerCase().includes(q));
+      });
+    });
+
+    // 3. ProductCard Stateful demo
+    let qty = 2, prodFav = false;
+    const qtyVal = document.getElementById('qtyVal');
+    const qtyMsg = document.getElementById('qtyMsg');
+    const prodFavBtn = document.getElementById('prodFavBtn');
+    function renderQty() {
+      qtyVal.textContent = qty;
+      qtyMsg.textContent = qty === 1 ? 'Only one item' : qty === 10 ? 'Maximum quantity reached' : 'In stock';
+    }
+    document.getElementById('qtyInc').onclick = () => { if (qty < 10) { qty++; renderQty(); } };
+    document.getElementById('qtyDec').onclick = () => { if (qty > 1) { qty--; renderQty(); } };
+    prodFavBtn.onclick = () => {
+      prodFav = !prodFav;
+      prodFavBtn.textContent = prodFav ? '♥' : '♡';
+      prodFavBtn.classList.toggle('fav', prodFav);
+    };
+
+    // 4. Toggle button demo
+    const toggleBtn = document.getElementById('toggleDemoBtn');
+    toggleBtn.onclick = () => {
+      const active = toggleBtn.classList.toggle('selected');
+      toggleBtn.textContent = active ? 'Selected' : 'Not Selected';
+    };
+
+    // 5. Favorite Jokes (Lifting State demo)
+    let bestJokeIndex = -1;
+    const jokeBtns = document.querySelectorAll('[data-joke-btn]');
+    jokeBtns.forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.jokeBtn);
+        bestJokeIndex = bestJokeIndex === idx ? -1 : idx;
+        jokeBtns.forEach((b) => {
+          const isFav = Number(b.dataset.jokeBtn) === bestJokeIndex;
+          b.textContent = isFav ? '♥' : '♡';
+          b.classList.toggle('fav', isFav);
+        });
+      };
+    });
+
+    // 6. Navigator push / pop demo
+    const navList = document.getElementById('navScreenList');
+    const navDetail = document.getElementById('navScreenDetail');
+    document.querySelectorAll('.nav-item').forEach((item) => {
+      item.onclick = () => {
+        const room = item.dataset.room;
+        document.getElementById('navDetailTitle').textContent = room;
+        document.getElementById('navDetailBody').textContent = 'Classroom ' + room;
+        navList.classList.add('hidden');
+        navDetail.classList.remove('hidden');
+      };
+    });
+    document.getElementById('navBackBtn').onclick = () => {
+      navDetail.classList.add('hidden');
+      navList.classList.remove('hidden');
+    };
+
+    // 7. IndexedStack + BottomNavigationBar demo
+    const tabContents = [
+      'Announcements for Flutter Club',
+      'Members of Flutter Club (42 members)',
+      '📅 Flutter Workshop (40)  •  💻 Mini Hackathon (100)'
+    ];
+    const tabBody = document.getElementById('tabBody');
+    const tabAddIcon = document.getElementById('tabAddIcon');
+    const tabBtns = document.querySelectorAll('.fl-nav-item');
+    tabBtns.forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.tab);
+        tabBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.tab) === idx));
+        tabBody.textContent = tabContents[idx];
+        tabAddIcon.classList.toggle('hidden', idx !== 2);
+      };
+    });
+
+    // 8. EventForm validation demo
+    const evTitle = document.getElementById('evTitle');
+    const evMax = document.getElementById('evMax');
+    const evCat = document.getElementById('evCat');
+    const evTitleErr = document.getElementById('evTitleErr');
+    const evMaxErr = document.getElementById('evMaxErr');
+    const evResult = document.getElementById('evResult');
+    document.getElementById('evSave').onclick = () => {
+      let ok = true;
+      evTitleErr.textContent = '';
+      evMaxErr.textContent = '';
+      evResult.textContent = '';
+      if (evTitle.value.trim().length < 5) {
+        evTitleErr.textContent = 'Min 5 characters';
+        ok = false;
+      }
+      const n = parseInt(evMax.value, 10);
+      if (isNaN(n) || n < 5 || n > 200) {
+        evMaxErr.textContent = 'Enter 5 to 200';
+        ok = false;
+      }
+      if (ok) {
+        evResult.textContent = `✓ Saved: "${evTitle.value.trim()}" (${n} people, ${evCat.value})`;
+      }
+    };
+    document.getElementById('evReset').onclick = () => {
+      evTitle.value = 'Tech Talk';
+      evMax.value = '30';
+      evCat.value = 'workshop';
+      evTitleErr.textContent = '';
+      evMaxErr.textContent = '';
+      evResult.textContent = '';
+    };
+
+    // 9. Auth Form (Email, Password Strength, Confirm, Phone) demo
+    const authEmail = document.getElementById('authEmail');
+    const authPw = document.getElementById('authPw');
+    const authPw2 = document.getElementById('authPw2');
+    const authPhone = document.getElementById('authPhone');
+    const pwBar = document.getElementById('pwBar');
+    const pwLabel = document.getElementById('pwLabel');
+
+    authPw.addEventListener('input', () => {
+      const v = authPw.value;
+      if (!v) {
+        pwBar.style.width = '0%';
+        pwLabel.textContent = 'Strength: —';
+        pwLabel.style.color = '#64748b';
+        return;
+      }
+      let score = 0;
+      if (v.length >= 8) score++;
+      if (/[A-Z]/.test(v)) score++;
+      if (/[0-9]/.test(v)) score++;
+      if (/[!@#$%^&*(),.?":{}|<>]/.test(v)) score++;
+
+      if (score <= 1) {
+        pwBar.style.width = '33%'; pwBar.style.background = '#ef4444';
+        pwLabel.textContent = 'Strength: Weak'; pwLabel.style.color = '#dc2626';
+      } else if (score <= 3) {
+        pwBar.style.width = '66%'; pwBar.style.background = '#f59e0b';
+        pwLabel.textContent = 'Strength: Medium'; pwLabel.style.color = '#d97706';
+      } else {
+        pwBar.style.width = '100%'; pwBar.style.background = '#22c55e';
+        pwLabel.textContent = 'Strength: Strong'; pwLabel.style.color = '#16a34a';
+      }
+    });
+
+    document.getElementById('authSubmit').onclick = () => {
+      let ok = true;
+      const eErr = document.getElementById('authEmailErr');
+      const pErr = document.getElementById('authPwErr');
+      const p2Err = document.getElementById('authPw2Err');
+      const phErr = document.getElementById('authPhoneErr');
+      const res = document.getElementById('authResult');
+      eErr.textContent = pErr.textContent = p2Err.textContent = phErr.textContent = res.textContent = '';
+
+      if (!/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/.test(authEmail.value.trim())) {
+        eErr.textContent = 'Enter a valid email (e.g. name@domain.com)';
+        ok = false;
+      }
+      if (authPw.value.length < 8) {
+        pErr.textContent = 'Min 8 characters';
+        ok = false;
+      } else if (!/[A-Z]/.test(authPw.value)) {
+        pErr.textContent = 'Add at least 1 uppercase letter';
+        ok = false;
+      } else if (!/[0-9]/.test(authPw.value)) {
+        pErr.textContent = 'Add at least 1 number';
+        ok = false;
+      }
+      if (authPw2.value !== authPw.value || !authPw2.value) {
+        p2Err.textContent = 'Passwords do not match';
+        ok = false;
+      }
+      if (!/^[0-9]{9,10}$/.test(authPhone.value.trim())) {
+        phErr.textContent = 'Enter 9–10 digits only';
+        ok = false;
+      }
+      if (ok) {
+        res.textContent = '✓ Registration valid! Ready to submit.';
+      }
+    };
+
+    // 10. Dismissible demo
+    const initialEvents = [
+      { id: 1, icon: '🔧', title: 'Flutter Workshop', cat: 'workshop', max: 40 },
+      { id: 2, icon: '💻', title: 'Mini Hackathon', cat: 'hackathon', max: 100 },
+    ];
+    let currentEvents = [...initialEvents];
+    const dismissList = document.getElementById('dismissList');
+    function renderDismissList() {
+      if (currentEvents.length === 0) {
+        dismissList.innerHTML = '<div style="padding:18px;text-align:center;color:#64748b;font-size:13px;">All events dismissed!</div>';
+        return;
+      }
+      dismissList.innerHTML = currentEvents.map((ev, i) => `
+        <div class="fl-tile">
+          <div class="fl-tile-left">
+            <span class="fl-icon">${ev.icon}</span>
+            <div>
+              <div style="font-weight:600;">${ev.title}</div>
+              <div style="font-size:11.5px;color:#64748b;">${ev.cat} &bull; ${ev.max} people</div>
+            </div>
+          </div>
+          <button class="fl-del-btn" onclick="dismissItem(${i})">Swipe / Delete</button>
+        </div>
+      `).join('');
+    }
+    window.dismissItem = (i) => { currentEvents.splice(i, 1); renderDismissList(); };
+    document.getElementById('restoreEvents').onclick = () => { currentEvents = [...initialEvents]; renderDismissList(); };
+    renderDismissList();
+
+    // 11. showModalBottomSheet demo
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalInput = document.getElementById('modalInput');
+    const modalEventList = document.getElementById('modalEventList');
+    document.getElementById('openModalBtn').onclick = () => {
+      modalInput.value = '';
+      modalBackdrop.classList.remove('hidden');
+      modalInput.focus();
+    };
+    document.getElementById('modalCancel').onclick = () => modalBackdrop.classList.add('hidden');
+    document.getElementById('modalAdd').onclick = () => {
+      const title = modalInput.value.trim();
+      if (!title) return;
+      const div = document.createElement('div');
+      div.className = 'fl-tile';
+      div.innerHTML = `<div class="fl-tile-left"><span class="fl-icon">🎉</span><span>${title}</span></div><span style="font-size:12px;color:#64748b;">30</span>`;
+      modalEventList.appendChild(div);
+      modalBackdrop.classList.add('hidden');
+    };
+  </script>
+</body>
+</html>
