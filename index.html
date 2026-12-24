@@ -685,6 +685,124 @@
 }</code></pre>
           </div>
         </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">Multi-Page Flow: Welcome &rarr; Page 2 &rarr; Page 3 &rarr; Back to First (Try clicking!)</span>
+            <span class="card-source">push + popUntil</span>
+          </div>
+          <p class="card-desc">
+            Navigate forward with <code>Navigator.push</code>, go back one page with <code>Navigator.pop</code>, or jump all the way back to the first page with <code>Navigator.popUntil(context, (r) =&gt; r.isFirst)</code>.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Interactive UI <span id="flowStackLabel">Stack: [Welcome]</span></div>
+            <div class="preview-stage" style="padding:8px;">
+              <!-- Page 1: Welcome -->
+              <div class="fl-screen" id="flowPage1">
+                <div class="fl-appbar"><span>1. Welcome Page</span></div>
+                <div style="padding:28px 16px;text-align:center;">
+                  <div style="font-size:15px;font-weight:700;margin-bottom:12px;">Welcome to the App!</div>
+                  <button class="fl-btn-primary" id="flowTo2">Go to Second Page &rarr;</button>
+                </div>
+              </div>
+              <!-- Page 2: Second Page -->
+              <div class="fl-screen hidden" id="flowPage2">
+                <div class="fl-appbar" style="background:#0284c7;">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <button id="flow2Back" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;">←</button>
+                    <span>2. Second Page</span>
+                  </div>
+                </div>
+                <div style="padding:28px 16px;text-align:center;">
+                  <div style="font-size:15px;font-weight:700;margin-bottom:12px;">You are on Page 2</div>
+                  <button class="fl-btn-primary" id="flowTo3">Go to Third Page &rarr;</button>
+                </div>
+              </div>
+              <!-- Page 3: Third Page -->
+              <div class="fl-screen hidden" id="flowPage3">
+                <div class="fl-appbar" style="background:#7c3aed;">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <button id="flow3Back" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;">←</button>
+                    <span>3. Third Page</span>
+                  </div>
+                </div>
+                <div style="padding:28px 16px;text-align:center;">
+                  <div style="font-size:15px;font-weight:700;margin-bottom:12px;">You are on Page 3</div>
+                  <button class="fl-btn-primary" id="flowTo1" style="background:#7c3aed;">&laquo; Back to First Page (popUntil)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="cm">// PAGE 1: WelcomePage -&gt; pushes SecondPage</span>
+<span class="kw">class</span> <span class="ty">WelcomePage</span> <span class="kw">extends</span> <span class="ty">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="ty">WelcomePage</span>({<span class="kw">super</span>.key});
+
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">Scaffold</span>(
+      appBar: <span class="ty">AppBar</span>(title: <span class="kw">const</span> <span class="ty">Text</span>(<span class="str">'Welcome Page'</span>)),
+      body: <span class="ty">Center</span>(
+        child: <span class="ty">ElevatedButton</span>(
+          onPressed: () {
+            <span class="ty">Navigator</span>.<span class="fn">push</span>(
+              context,
+              <span class="ty">MaterialPageRoute</span>(builder: (context) =&gt; <span class="kw">const</span> <span class="ty">SecondPage</span>()),
+            );
+          },
+          child: <span class="kw">const</span> <span class="ty">Text</span>(<span class="str">'Go to Second Page'</span>),
+        ),
+      ),
+    );
+  }
+}
+
+<span class="cm">// PAGE 2: SecondPage -&gt; pushes ThirdPage</span>
+<span class="kw">class</span> <span class="ty">SecondPage</span> <span class="kw">extends</span> <span class="ty">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="ty">SecondPage</span>({<span class="kw">super</span>.key});
+
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">Scaffold</span>(
+      appBar: <span class="ty">AppBar</span>(title: <span class="kw">const</span> <span class="ty">Text</span>(<span class="str">'Second Page'</span>)),
+      body: <span class="ty">Center</span>(
+        child: <span class="ty">ElevatedButton</span>(
+          onPressed: () {
+            <span class="ty">Navigator</span>.<span class="fn">push</span>(
+              context,
+              <span class="ty">MaterialPageRoute</span>(builder: (context) =&gt; <span class="kw">const</span> <span class="ty">ThirdPage</span>()),
+            );
+          },
+          child: <span class="kw">const</span> <span class="ty">Text</span>(<span class="str">'Go to Third Page'</span>),
+        ),
+      ),
+    );
+  }
+}
+
+<span class="cm">// PAGE 3: ThirdPage -&gt; jumps all the way back to Page 1!</span>
+<span class="kw">class</span> <span class="ty">ThirdPage</span> <span class="kw">extends</span> <span class="ty">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="ty">ThirdPage</span>({<span class="kw">super</span>.key});
+
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">Scaffold</span>(
+      appBar: <span class="ty">AppBar</span>(title: <span class="kw">const</span> <span class="ty">Text</span>(<span class="str">'Third Page'</span>)),
+      body: <span class="ty">Center</span>(
+        child: <span class="ty">ElevatedButton</span>(
+          onPressed: () {
+            <span class="cm">// Pops Page 3 &amp; Page 2 until WelcomePage (route.isFirst)</span>
+            <span class="ty">Navigator</span>.<span class="fn">popUntil</span>(context, (route) =&gt; route.isFirst);
+          },
+          child: <span class="kw">const</span> <span class="ty">Text</span>(<span class="str">'Back to First Page'</span>),
+        ),
+      ),
+    );
+  }
+}</code></pre>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1228,7 +1346,27 @@
       navList.classList.remove('hidden');
     };
 
-    // 7. IndexedStack + BottomNavigationBar demo
+    // 7. 3-Page Navigation Flow (Welcome -> Page 2 -> Page 3 -> popUntil First)
+    const fp1 = document.getElementById('flowPage1');
+    const fp2 = document.getElementById('flowPage2');
+    const fp3 = document.getElementById('flowPage3');
+    const flowLabel = document.getElementById('flowStackLabel');
+    function showFlowPage(n) {
+      fp1.classList.toggle('hidden', n !== 1);
+      fp2.classList.toggle('hidden', n !== 2);
+      fp3.classList.toggle('hidden', n !== 3);
+      flowLabel.textContent =
+        n === 1 ? 'Stack: [Welcome]' :
+        n === 2 ? 'Stack: [Welcome → Page 2]' :
+                  'Stack: [Welcome → Page 2 → Page 3]';
+    }
+    document.getElementById('flowTo2').onclick = () => showFlowPage(2);
+    document.getElementById('flow2Back').onclick = () => showFlowPage(1);
+    document.getElementById('flowTo3').onclick = () => showFlowPage(3);
+    document.getElementById('flow3Back').onclick = () => showFlowPage(2);
+    document.getElementById('flowTo1').onclick = () => showFlowPage(1);
+
+    // 8. IndexedStack + BottomNavigationBar demo
     const tabContents = [
       'Announcements for Flutter Club',
       'Members of Flutter Club (42 members)',
