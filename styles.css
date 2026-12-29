@@ -754,3 +754,39 @@ pre code {
   font-weight: 700;
   margin-top: 3px;
 }
+
+/* Tasks App demo */
+.tk-chip{display:inline-block;padding:4px 8px;border-radius:8px;font-weight:700;font-size:12px;color:#000;}
+.tk-avatar{display:inline-flex;width:24px;height:24px;border-radius:50%;background:#2196f3;color:#fff;font-size:11px;font-weight:700;align-items:center;justify-content:center;}
+
+
+/* Sidebar dropdown groups */
+.nav-group{margin-bottom:10px;}
+.nav-group summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:8px 10px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#94a3b8;border-radius:8px;user-select:none;}
+.nav-group summary::-webkit-details-marker{display:none;}
+.nav-group summary:hover{background:rgba(255,255,255,.05);color:#e2e8f0;}
+.nav-arrow{transition:transform .2s;}
+.nav-group:not([open]) .nav-arrow{transform:rotate(-90deg);}
+
+
+/* Task Management file tree */
+.nav-sub summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#cbd5e1;font-weight:600;}
+.nav-sub summary::-webkit-details-marker{display:none;}
+.nav-sub summary .nav-arrow{margin-left:auto;}
+.nav-sub:not([open]) .nav-arrow{transform:rotate(-90deg);}
+.nav-sub summary:hover{background:rgba(255,255,255,.05);}
+.tree{list-style:none;margin:2px 0 6px;padding:0;font-family:monospace;font-size:12.5px;}
+.tree .tree-dir{color:#64748b;padding-top:3px;padding-bottom:3px;}
+.tree a.tree-file{display:block;color:#93c5fd;text-decoration:none;padding-top:3px;padding-bottom:3px;border-radius:6px;}
+.tree a.tree-file:hover{background:rgba(59,130,246,.15);color:#fff;}
+
+
+/* Practice packs */
+.pr-shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+.pr-shots figure{margin:0;text-align:center;}
+.pr-shots img{width:100%;border-radius:8px;border:1px solid #e2e8f0;background:#fff;cursor:zoom-in;}
+.pr-shots figcaption{font-size:12px;color:#64748b;margin-top:4px;}
+.pr-instr{margin-bottom:16px;border:1px solid #e2e8f0;border-radius:10px;background:#fff;}
+.pr-instr summary{cursor:pointer;padding:10px 14px;font-weight:600;}
+.pr-instr pre{margin:0;padding:14px;white-space:pre-wrap;font-size:12.5px;max-height:480px;overflow:auto;background:#f8fafc;}
+

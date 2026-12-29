@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -21,7 +21,9 @@
       <input type="text" id="searchInput" placeholder="Filter topics (e.g. map, pop, form)..." />
     </div>
 
-    <ul class="nav-links">
+    <details class="nav-group" open>
+      <summary>Concepts <span class="nav-arrow">&#9662;</span></summary>
+      <ul class="nav-links">
       <li><a href="#loops-lists"><span class="nav-num">1</span>Loops, Map &amp; Lists</a></li>
       <li><a href="#stateless-stateful"><span class="nav-num">2</span>Stateless vs Stateful</a></li>
       <li><a href="#state-functions"><span class="nav-num">3</span>Update State &amp; Getters</a></li>
@@ -30,7 +32,37 @@
       <li><a href="#forms-validation"><span class="nav-num">6</span>Forms &amp; Validation</a></li>
       <li><a href="#models-widgets"><span class="nav-num">7</span>Models, Enums &amp; Dismissible</a></li>
       <li><a href="#modal-bottom-sheet"><span class="nav-num">8</span>showModalBottomSheet</a></li>
-    </ul>
+      </ul>
+    </details>
+    <details class="nav-group" open>
+      <summary>Main Practice <span class="nav-arrow">&#9662;</span></summary>
+      <ul class="nav-links">
+        <li><a href="#service-tasks"><span class="nav-num">&#9654;</span>Live Demo &amp; Notes</a></li>
+        <li><details class="nav-sub" open><summary><span class="nav-num">&#10003;</span>Task Management <span class="nav-arrow">&#9662;</span></summary><ul class="tree">
+        <li class="tree-dir" style="padding-left:14px">&#128193; lib/</li>
+        <li><a class="tree-file" style="padding-left:28px" href="#tm-main-dart">&#128196; main.dart</a></li>
+        <li class="tree-dir" style="padding-left:28px">&#128193; models/</li>
+        <li><a class="tree-file" style="padding-left:42px" href="#tm-models-member-dart">&#128196; member.dart</a></li>
+        <li><a class="tree-file" style="padding-left:42px" href="#tm-models-task-dart">&#128196; task.dart</a></li>
+        <li class="tree-dir" style="padding-left:28px">&#128193; services/</li>
+        <li><a class="tree-file" style="padding-left:42px" href="#tm-services-task_service-dart">&#128196; task_service.dart</a></li>
+        <li class="tree-dir" style="padding-left:28px">&#128193; ui/</li>
+        <li><a class="tree-file" style="padding-left:42px" href="#tm-ui-theme-dart">&#128196; theme.dart</a></li>
+        <li class="tree-dir" style="padding-left:42px">&#128193; screens/</li>
+        <li><a class="tree-file" style="padding-left:56px" href="#tm-ui-screens-tasks_screen-dart">&#128196; tasks_screen.dart</a></li>
+        <li class="tree-dir" style="padding-left:56px">&#128193; task_form/</li>
+        <li><a class="tree-file" style="padding-left:70px" href="#tm-ui-screens-task_form-task_form_screen-dart">&#128196; task_form_screen.dart</a></li>
+        <li class="tree-dir" style="padding-left:42px">&#128193; widgets/</li>
+        <li class="tree-dir" style="padding-left:56px">&#128193; button/</li>
+        <li><a class="tree-file" style="padding-left:70px" href="#tm-ui-widgets-button-app_button-dart">&#128196; app_button.dart</a></li>
+        <li class="tree-dir" style="padding-left:56px">&#128193; chips/</li>
+        <li><a class="tree-file" style="padding-left:70px" href="#tm-ui-widgets-chips-duration_chip-dart">&#128196; duration_chip.dart</a></li>
+        </ul></details></li>
+        <li><details class="nav-sub"><summary><span class="nav-num">&#9992;</span>Trips App <span class="nav-arrow">&#9662;</span></summary><ul class="tree"><li><a class="tree-file" style="padding-left:14px" href="#trips-overview">&#11088; Overview &amp; Screens</a></li><li class="tree-dir" style="padding-left:14px">&#128193; lib/</li><li><a class="tree-file" style="padding-left:28px" href="#trips-main-dart">&#128196; main.dart</a></li><li class="tree-dir" style="padding-left:28px">&#128193; models/</li><li><a class="tree-file" style="padding-left:42px" href="#trips-models-traveler-dart">&#128196; traveler.dart</a></li><li><a class="tree-file" style="padding-left:42px" href="#trips-models-trip-dart">&#128196; trip.dart</a></li><li class="tree-dir" style="padding-left:28px">&#128193; services/</li><li><a class="tree-file" style="padding-left:42px" href="#trips-services-trip_service-dart">&#128196; trip_service.dart</a></li><li class="tree-dir" style="padding-left:28px">&#128193; ui/</li><li class="tree-dir" style="padding-left:42px">&#128193; screens/</li><li class="tree-dir" style="padding-left:56px">&#128193; trip_form/</li><li><a class="tree-file" style="padding-left:70px" href="#trips-ui-screens-trip_form-trip_form_screen-dart">&#128196; trip_form_screen.dart</a></li><li class="tree-dir" style="padding-left:56px">&#128193; trips/</li><li><a class="tree-file" style="padding-left:70px" href="#trips-ui-screens-trips-trip_tile-dart">&#128196; trip_tile.dart</a></li><li><a class="tree-file" style="padding-left:56px" href="#trips-ui-screens-trips_screen-dart">&#128196; trips_screen.dart</a></li><li><a class="tree-file" style="padding-left:42px" href="#trips-ui-theme-dart">&#128196; theme.dart</a></li><li class="tree-dir" style="padding-left:42px">&#128193; widgets/</li><li class="tree-dir" style="padding-left:56px">&#128193; button/</li><li><a class="tree-file" style="padding-left:70px" href="#trips-ui-widgets-button-app_button-dart">&#128196; app_button.dart</a></li><li class="tree-dir" style="padding-left:56px">&#128193; chips/</li><li><a class="tree-file" style="padding-left:70px" href="#trips-ui-widgets-chips-duration_chip-dart">&#128196; duration_chip.dart</a></li></ul></details></li>
+        <li><details class="nav-sub"><summary><span class="nav-num">&#127859;</span>Recipes App <span class="nav-arrow">&#9662;</span></summary><ul class="tree"><li><a class="tree-file" style="padding-left:14px" href="#recipes-overview">&#11088; Overview &amp; Screens</a></li><li class="tree-dir" style="padding-left:14px">&#128193; lib/</li><li><a class="tree-file" style="padding-left:28px" href="#recipes-main-dart">&#128196; main.dart</a></li><li class="tree-dir" style="padding-left:28px">&#128193; models/</li><li><a class="tree-file" style="padding-left:42px" href="#recipes-models-cook-dart">&#128196; cook.dart</a></li><li><a class="tree-file" style="padding-left:42px" href="#recipes-models-recipe-dart">&#128196; recipe.dart</a></li><li class="tree-dir" style="padding-left:28px">&#128193; services/</li><li><a class="tree-file" style="padding-left:42px" href="#recipes-services-recipe_service-dart">&#128196; recipe_service.dart</a></li><li class="tree-dir" style="padding-left:28px">&#128193; ui/</li><li class="tree-dir" style="padding-left:42px">&#128193; screens/</li><li class="tree-dir" style="padding-left:56px">&#128193; recipe_form/</li><li><a class="tree-file" style="padding-left:70px" href="#recipes-ui-screens-recipe_form-recipe_form_screen-dart">&#128196; recipe_form_screen.dart</a></li><li class="tree-dir" style="padding-left:56px">&#128193; recipes/</li><li><a class="tree-file" style="padding-left:70px" href="#recipes-ui-screens-recipes-recipe_tile-dart">&#128196; recipe_tile.dart</a></li><li><a class="tree-file" style="padding-left:56px" href="#recipes-ui-screens-recipes_screen-dart">&#128196; recipes_screen.dart</a></li><li><a class="tree-file" style="padding-left:42px" href="#recipes-ui-theme-dart">&#128196; theme.dart</a></li><li class="tree-dir" style="padding-left:42px">&#128193; widgets/</li><li class="tree-dir" style="padding-left:56px">&#128193; button/</li><li><a class="tree-file" style="padding-left:70px" href="#recipes-ui-widgets-button-app_button-dart">&#128196; app_button.dart</a></li><li class="tree-dir" style="padding-left:56px">&#128193; chips/</li><li><a class="tree-file" style="padding-left:70px" href="#recipes-ui-widgets-chips-duration_chip-dart">&#128196; duration_chip.dart</a></li></ul></details></li>
+        <li><details class="nav-sub"><summary><span class="nav-num">&#129658;</span>Clinic App <span class="nav-arrow">&#9662;</span></summary><ul class="tree"><li><a class="tree-file" style="padding-left:14px" href="#clinic-overview">&#11088; Overview &amp; Screens</a></li><li class="tree-dir" style="padding-left:14px">&#128193; lib/</li><li><a class="tree-file" style="padding-left:28px" href="#clinic-main-dart">&#128196; main.dart</a></li><li class="tree-dir" style="padding-left:28px">&#128193; models/</li><li><a class="tree-file" style="padding-left:42px" href="#clinic-models-appointment-dart">&#128196; appointment.dart</a></li><li><a class="tree-file" style="padding-left:42px" href="#clinic-models-doctor-dart">&#128196; doctor.dart</a></li><li class="tree-dir" style="padding-left:28px">&#128193; services/</li><li><a class="tree-file" style="padding-left:42px" href="#clinic-services-appointment_service-dart">&#128196; appointment_service.dart</a></li><li class="tree-dir" style="padding-left:28px">&#128193; ui/</li><li class="tree-dir" style="padding-left:42px">&#128193; screens/</li><li class="tree-dir" style="padding-left:56px">&#128193; appointment_form/</li><li><a class="tree-file" style="padding-left:70px" href="#clinic-ui-screens-appointment_form-appointment_form_screen-dart">&#128196; appointment_form_screen.dart</a></li><li class="tree-dir" style="padding-left:56px">&#128193; appointments/</li><li><a class="tree-file" style="padding-left:70px" href="#clinic-ui-screens-appointments-appointment_tile-dart">&#128196; appointment_tile.dart</a></li><li><a class="tree-file" style="padding-left:56px" href="#clinic-ui-screens-appointments_screen-dart">&#128196; appointments_screen.dart</a></li><li><a class="tree-file" style="padding-left:42px" href="#clinic-ui-theme-dart">&#128196; theme.dart</a></li><li class="tree-dir" style="padding-left:42px">&#128193; widgets/</li><li class="tree-dir" style="padding-left:56px">&#128193; button/</li><li><a class="tree-file" style="padding-left:70px" href="#clinic-ui-widgets-button-app_button-dart">&#128196; app_button.dart</a></li><li class="tree-dir" style="padding-left:56px">&#128193; chips/</li><li><a class="tree-file" style="padding-left:70px" href="#clinic-ui-widgets-chips-duration_chip-dart">&#128196; duration_chip.dart</a></li></ul></details></li>
+      </ul>
+    </details>
 
     <div class="sidebar-footer">
       Built from your actual Dart/Flutter folders (<code>w3</code> &ndash; <code>w13</code>).
@@ -1266,6 +1298,2485 @@
         </article>
       </div>
     </section>
+    <!-- 9. SHARED SERVICE + TASK APP -->
+    <section id="service-tasks" class="section">
+      <div class="section-header">
+        <h3>9. Shared Service, await push + setState &amp; Multi-Select</h3>
+        <span class="section-tag">Tasks App (lib)</span>
+      </div>
+
+      <div class="grid grid-single">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">Tasks App: Service passed down, Form adds Task, List refreshes (Try clicking +!)</span>
+            <span class="card-source">lib / main.dart, task_service.dart, tasks_screen.dart, task_form_screen.dart</span>
+          </div>
+          <p class="card-desc">
+            <strong>Scenario:</strong> a team planner. <code>main()</code> creates <strong>one</strong> <code>TaskService</code> and passes it into <code>TasksScreen</code>, which passes the <strong>same object</strong> into <code>TaskFormScreen</code>. The form calls <code>taskService.addTask()</code> then <code>Navigator.pop</code>. Back on the list, <code>await Navigator.push(...)</code> resumes and calls <code>setState(() {})</code> to redraw. No return value needed &mdash; both screens share the same list in memory.
+            <br/><strong>Difference vs section 8:</strong> there, the child <em>returns</em> data via <code>pop(context, item)</code>; here, the child <em>mutates a shared service</em>.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Interactive UI <span>Title required &bull; hours 1&ndash;30 &bull; tap members to toggle</span></div>
+            <div class="preview-stage" style="padding:8px;">
+              <div class="fl-screen" style="min-height:300px;">
+                <!-- Screen 1: TasksScreen -->
+                <div id="tkList">
+                  <div class="fl-appbar"><span>Tasks App &nbsp;<span id="tkTotal" class="tk-chip"></span></span></div>
+                  <div id="tkItems" style="padding:6px;"></div>
+                  <div style="display:flex;justify-content:flex-end;padding:8px;">
+                    <button id="tkAdd" style="width:46px;height:46px;border-radius:50%;border:none;background:#2196f3;color:#fff;font-size:22px;cursor:pointer;">+</button>
+                  </div>
+                </div>
+                <!-- Screen 2: TaskFormScreen -->
+                <div id="tkForm" class="hidden">
+                  <div class="fl-appbar"><button id="tkBack" style="background:none;border:none;color:#fff;font-size:16px;cursor:pointer;">&larr;</button><span>Create a new task</span><span></span></div>
+                  <div style="padding:10px;">
+                    <div class="fl-input-group"><input id="tkTitle" placeholder="Tasks title" maxlength="50" /></div>
+                    <div id="tkTitleErr" style="color:#dc2626;font-size:11.5px;min-height:14px;"></div>
+                    <div class="fl-input-group"><input id="tkHours" placeholder="Task duration in hours" /></div>
+                    <div id="tkHoursErr" style="color:#dc2626;font-size:11.5px;min-height:14px;"></div>
+                    <div id="tkSelCount" style="font-size:12px;margin:4px 0;"></div>
+                    <div id="tkMembers"></div>
+                    <button id="tkCreate" class="fl-btn-primary" style="width:100%;margin-top:8px;">Create Task</button>
+                  </div>
+                </div>
+              </div>
+              <div id="tkLog" style="font-size:11.5px;color:#475569;margin-top:6px;font-family:monospace;"></div>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="cm">// main.dart &mdash; create ONE service and inject it (constructor injection)</span>
+<span class="kw">void</span> <span class="fn">main</span>() {
+  <span class="ty">TaskService</span> taskService = <span class="ty">TaskService</span>();
+  <span class="fn">runApp</span>(<span class="ty">MaterialApp</span>(home: <span class="ty">TasksScreen</span>(taskService: taskService)));
+}
+
+<span class="cm">// services/task_service.dart &mdash; owns the data + operations</span>
+<span class="kw">class</span> <span class="ty">TaskService</span> {
+  <span class="ty">List</span>&lt;<span class="ty">Task</span>&gt; tasks = [
+    <span class="ty">Task</span>(title: <span class="str">'Design Backend Flow'</span>, durationInHours: <span class="num">10</span>, members: [<span class="ty">Member</span>.noah, <span class="ty">Member</span>.mia]),
+  ];
+  <span class="kw">void</span> <span class="fn">addTask</span>(<span class="ty">Task</span> task) { tasks.<span class="fn">add</span>(task); }
+}
+
+<span class="cm">// tasks_screen.dart &mdash; access via widget.taskService, computed total getter</span>
+<span class="kw">class</span> <span class="ty">_TasksScreenState</span> <span class="kw">extends</span> <span class="ty">State</span>&lt;<span class="ty">TasksScreen</span>&gt; {
+  <span class="kw">int get</span> totalDuration {
+    <span class="kw">int</span> total = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="kw">final</span> task <span class="kw">in</span> widget.taskService.tasks) total += task.durationInHours;
+    <span class="kw">return</span> total;
+  }
+
+  <span class="kw">void</span> <span class="fn">openForm</span>() <span class="kw">async</span> {
+    <span class="kw">await</span> <span class="ty">Navigator</span>.<span class="fn">push</span>(context, <span class="ty">MaterialPageRoute</span>(
+      builder: (context) =&gt; <span class="ty">TaskFormScreen</span>(taskService: widget.taskService), <span class="cm">// same object!</span>
+    ));
+    <span class="fn">setState</span>(() {}); <span class="cm">// runs AFTER form pops &rarr; list + total rebuild</span>
+  }
+
+  <span class="cm">// in build(): avatars with collection-for inside a Row</span>
+  <span class="ty">Row</span>(children: [
+    <span class="kw">for</span> (<span class="kw">final</span> member <span class="kw">in</span> task.members)
+      <span class="ty">CircleAvatar</span>(radius: <span class="num">18</span>, backgroundImage: <span class="ty">AssetImage</span>(member.imagePath)),
+  ]),
+}
+
+<span class="cm">// task_form_screen.dart &mdash; multi-select + validation + add to service</span>
+<span class="kw">final</span> <span class="ty">List</span>&lt;<span class="ty">Member</span>&gt; selectMember = [];
+
+<span class="kw">void</span> <span class="fn">pickMember</span>(<span class="ty">Member</span> member) {
+  <span class="fn">setState</span>(() {
+    selectMember.<span class="fn">contains</span>(member) ? selectMember.<span class="fn">remove</span>(member) : selectMember.<span class="fn">add</span>(member);
+  });
+}
+
+<span class="ty">String</span>? <span class="fn">checkDurationHours</span>(<span class="ty">String</span>? value) {
+  <span class="kw">if</span> (value == <span class="kw">null</span> || value.isEmpty) <span class="kw">return</span> <span class="str">'Enter a number of hours'</span>;
+  <span class="kw">int</span>? hour = <span class="kw">int</span>.<span class="fn">tryParse</span>(value);          <span class="cm">// null if "abc" (no crash)</span>
+  <span class="kw">if</span> (hour == <span class="kw">null</span>) <span class="kw">return</span> <span class="str">'Enter a number of hours'</span>;
+  <span class="kw">if</span> (hour &lt; <span class="num">1</span> || hour &gt; <span class="num">30</span>) <span class="kw">return</span> <span class="str">'Enter a duration between 1 and 30 hours'</span>;
+  <span class="kw">return null</span>;                                <span class="cm">// null = valid</span>
+}
+
+<span class="kw">void</span> <span class="fn">createTask</span>() {
+  <span class="kw">if</span> (_formKey.currentState!.<span class="fn">validate</span>()) {
+    widget.taskService.<span class="fn">addTask</span>(<span class="ty">Task</span>(
+      title: _titleController.text,
+      durationInHours: <span class="kw">int</span>.<span class="fn">parse</span>(_durationController.text), <span class="cm">// safe: already validated</span>
+      members: <span class="ty">List</span>.<span class="fn">from</span>(selectMember), <span class="cm">// COPY, not a reference to the form's list</span>
+    ));
+    <span class="ty">Navigator</span>.<span class="fn">pop</span>(context);
+  }
+}
+
+<span class="cm">// selected tile highlight</span>
+<span class="ty">ListTile</span>(
+  tileColor: selectMember.<span class="fn">contains</span>(member) ? <span class="ty">Colors</span>.lightBlue : <span class="ty">Colors</span>.grey.shade300,
+  leading: <span class="ty">CircleAvatar</span>(backgroundImage: <span class="ty">AssetImage</span>(member.imagePath)),
+  title: <span class="ty">Text</span>(member.name),
+  onTap: () =&gt; <span class="fn">pickMember</span>(member),
+)
+
+<span class="cm">// ALWAYS dispose controllers</span>
+@override <span class="kw">void</span> <span class="fn">dispose</span>() { _titleController.<span class="fn">dispose</span>(); _durationController.<span class="fn">dispose</span>(); <span class="kw">super</span>.<span class="fn">dispose</span>(); }</code></pre>
+          </div>
+          <p class="card-desc">
+            <strong>Exam traps:</strong>
+            (1) Forget <code>setState</code> after <code>await push</code> &rarr; task is added but list doesn't update.
+            (2) Use <code>members: selectMember</code> instead of <code>List.from</code> &rarr; task shares the form's list reference.
+            (3) Use <code>int.parse</code> in the validator &rarr; crashes on "abc"; use <code>int.tryParse</code>.
+            (4) Creating <code>TaskService()</code> inside the form screen &rarr; a <em>new empty</em> service; list never sees the task.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 10. COLOR GETTER, THEME, FOLDERS -->
+    <section id="chip-theme" class="section">
+      <div class="section-header">
+        <h3>10. Conditional Color Getter, Theme Constants &amp; Project Structure</h3>
+        <span class="section-tag">Reusable Widgets</span>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">DurationChip: Color from a Getter (Drag the slider!)</span>
+            <span class="card-source">lib / ui/widgets/chips/duration_chip.dart</span>
+          </div>
+          <p class="card-desc">
+            <strong>Scenario:</strong> show workload at a glance &mdash; green &lt; 10h, orange 10&ndash;20h, red &gt; 20h. A <code>Color get</code> getter computes the color from the field; the same chip is reused per task and for the AppBar total.
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Interactive UI <span id="chipRange"></span></div>
+            <div class="preview-stage" style="display:flex;align-items:center;gap:12px;">
+              <input type="range" id="chipSlider" min="1" max="40" value="5" style="flex:1;" />
+              <span id="chipDemo" class="tk-chip"></span>
+            </div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="kw">class</span> <span class="ty">DurationChip</span> <span class="kw">extends</span> <span class="ty">StatelessWidget</span> {
+  <span class="kw">const</span> <span class="ty">DurationChip</span>({<span class="kw">super</span>.key, <span class="kw">required this</span>.durationInHours});
+  <span class="kw">final int</span> durationInHours;
+
+  <span class="ty">Color</span> <span class="kw">get</span> backgroundColorHours {
+    <span class="kw">if</span> (durationInHours &lt; <span class="num">10</span>) <span class="kw">return</span> <span class="ty">Colors</span>.green;
+    <span class="kw">if</span> (durationInHours &lt;= <span class="num">20</span>) <span class="kw">return</span> <span class="ty">Colors</span>.orange;
+    <span class="kw">return</span> <span class="ty">Colors</span>.red;
+  }
+
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) {
+    <span class="kw">return</span> <span class="ty">Container</span>(
+      padding: <span class="ty">EdgeInsets</span>.<span class="fn">all</span>(<span class="num">8</span>),
+      decoration: <span class="ty">BoxDecoration</span>(
+        color: backgroundColorHours,
+        borderRadius: <span class="ty">BorderRadius</span>.<span class="fn">circular</span>(<span class="num">8</span>),
+      ),
+      child: <span class="ty">Text</span>(<span class="str">'$durationInHours h'</span>, style: <span class="ty">TextStyle</span>(fontWeight: <span class="ty">FontWeight</span>.bold)),
+    );
+  }
+}
+
+<span class="cm">// Reuse: per task AND for the total</span>
+<span class="ty">DurationChip</span>(durationInHours: task.durationInHours)
+<span class="ty">DurationChip</span>(durationInHours: totalDuration)</code></pre>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="card-title">Theme Constants + AppButton + Enum with Assets</span>
+            <span class="card-source">lib / ui/theme.dart, app_button.dart, models/member.dart</span>
+          </div>
+          <p class="card-desc">
+            <strong>Scenario:</strong> the client wants blue changed to purple everywhere. Put colors/sizes in <code>static</code> fields once; widgets read <code>AppColors.main</code>. The enum carries the avatar path so the UI just uses <code>member.imagePath</code> (remember to declare <code>assets/avatars/</code> in <code>pubspec.yaml</code>).
+          </p>
+          <div class="preview-box">
+            <div class="preview-label">Project Structure <span>separation of concerns</span></div>
+            <div class="preview-stage"><pre style="margin:0;font-size:12px;line-height:1.5;">lib/
+├─ main.dart            ← creates TaskService, runApp
+├─ models/              ← pure data (Task, Member enum)
+├─ services/            ← data + logic (TaskService)
+└─ ui/
+   ├─ theme.dart        ← AppColors, AppTexts
+   ├─ screens/          ← full pages (TasksScreen, task_form/)
+   └─ widgets/          ← reusable (button/, chips/)</pre></div>
+          </div>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code><span class="cm">// theme.dart</span>
+<span class="kw">class</span> <span class="ty">AppTexts</span>  { <span class="kw">static double</span> small = <span class="num">12</span>, normal = <span class="num">18</span>, large = <span class="num">35</span>; }
+<span class="kw">class</span> <span class="ty">AppColors</span> { <span class="kw">static</span> <span class="ty">Color</span> main = <span class="ty">Colors</span>.blue; }
+
+<span class="cm">// app_button.dart &mdash; nullable callback: null disables the button</span>
+<span class="kw">class</span> <span class="ty">AppButton</span> <span class="kw">extends</span> <span class="ty">StatelessWidget</span> {
+  <span class="kw">final</span> <span class="ty">String</span> text;
+  <span class="kw">final</span> <span class="ty">VoidCallback</span>? onPressed;
+  <span class="kw">const</span> <span class="ty">AppButton</span>({<span class="kw">super</span>.key, <span class="kw">required this</span>.text, <span class="kw">required this</span>.onPressed});
+
+  @override
+  <span class="ty">Widget</span> <span class="fn">build</span>(<span class="ty">BuildContext</span> context) =&gt; <span class="ty">OutlinedButton</span>(
+    style: <span class="ty">OutlinedButton</span>.<span class="fn">styleFrom</span>(backgroundColor: <span class="ty">AppColors</span>.main),
+    onPressed: onPressed,
+    child: <span class="ty">Text</span>(text, style: <span class="ty">TextStyle</span>(fontSize: <span class="ty">AppTexts</span>.normal, color: <span class="ty">Colors</span>.white)),
+  );
+}
+
+<span class="cm">// member.dart &mdash; enhanced enum with fields</span>
+<span class="kw">enum</span> <span class="ty">Member</span> {
+  alex(name: <span class="str">"Alex"</span>, imagePath: <span class="str">'assets/avatars/Alex.png'</span>),
+  mia(name: <span class="str">"Mia"</span>, imagePath: <span class="str">'assets/avatars/Mia.png'</span>);
+
+  <span class="kw">const</span> <span class="ty">Member</span>({<span class="kw">required this</span>.name, <span class="kw">required this</span>.imagePath});
+  <span class="kw">final</span> <span class="ty">String</span> name;
+  <span class="kw">final</span> <span class="ty">String</span> imagePath;
+}
+<span class="cm">// loop all values: for (final m in Member.values) ...</span></code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- TASK MANAGEMENT FULL SOURCE -->
+    <section id="tm-source" class="section">
+      <div class="section-header">
+        <h3>Task Management &mdash; Full Source (lib/)</h3>
+        <span class="section-tag">Main Practice</span>
+      </div>
+      <div class="preview-box" style="margin-bottom:16px;">
+        <div class="preview-label">File Hierarchy <span>click a file in the sidebar</span></div>
+        <div class="preview-stage"><pre style="margin:0;font-size:12.5px;line-height:1.6;">lib/
+&#9500;&#9472; main.dart
+&#9500;&#9472; models/
+&#9474;  &#9500;&#9472; member.dart
+&#9474;  &#9492;&#9472; task.dart
+&#9500;&#9472; services/
+&#9474;  &#9492;&#9472; task_service.dart
+&#9492;&#9472; ui/
+   &#9500;&#9472; theme.dart
+   &#9500;&#9472; screens/
+   &#9474;  &#9500;&#9472; tasks_screen.dart
+   &#9474;  &#9492;&#9472; task_form/
+   &#9474;     &#9492;&#9472; task_form_screen.dart
+   &#9492;&#9472; widgets/
+      &#9500;&#9472; button/app_button.dart
+      &#9492;&#9472; chips/duration_chip.dart</pre></div>
+      </div>
+      <div class="grid grid-single">
+        <article class="card" id="tm-main-dart">
+          <div class="card-head">
+            <span class="card-title">lib/main.dart</span>
+            <span class="card-source">Task Management</span>
+          </div>
+          <p class="card-desc">Entry point: creates ONE TaskService and injects it into TasksScreen.</p>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code>import &#39;package:flutter/material.dart&#39;;
+import &#39;./services/task_service.dart&#39;;
+import &#39;./ui/screens/tasks_screen.dart&#39;;
+void main() {
+  // Create the TaskService here, and pass it to the TasksScreen
+  TaskService taskService = TaskService();
+  runApp(MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: TasksScreen(taskService: taskService)));
+}</code></pre>
+          </div>
+        </article>
+        <article class="card" id="tm-models-member-dart">
+          <div class="card-head">
+            <span class="card-title">lib/models/member.dart</span>
+            <span class="card-source">Task Management</span>
+          </div>
+          <p class="card-desc">Enhanced enum: each member carries a name + avatar asset path.</p>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code>enum Member {
+  alex(name: &quot;Alex&quot;, imagePath: &#39;assets/avatars/Alex.png&#39;),
+  daniel(name: &quot;Daniel&quot;, imagePath: &#39;assets/avatars/Daniel.png&#39;),
+  ethan(name: &quot;Ethan&quot;, imagePath: &#39;assets/avatars/Ethan.png&#39;),
+  jacob(name: &quot;Jacob&quot;, imagePath: &#39;assets/avatars/Jacob.png&#39;),
+  noah(name: &quot;Noah&quot;, imagePath: &#39;assets/avatars/Noah.png&#39;),
+  mia(name: &quot;Mia&quot;, imagePath: &#39;assets/avatars/Mia.png&#39;),
+  ;
+
+  const Member({required this.name, required this.imagePath});
+
+  final String name;
+  final String imagePath;
+}</code></pre>
+          </div>
+        </article>
+        <article class="card" id="tm-models-task-dart">
+          <div class="card-head">
+            <span class="card-title">lib/models/task.dart</span>
+            <span class="card-source">Task Management</span>
+          </div>
+          <p class="card-desc">Plain data model: title, duration, assigned members.</p>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code>import &#39;member.dart&#39;;
+
+class Task {
+  final String title;
+
+  final int durationInHours;
+  final List&lt;Member&gt; members;
+
+  Task({required this.title,  required this.durationInHours, required this.members});
+  
+}</code></pre>
+          </div>
+        </article>
+        <article class="card" id="tm-services-task_service-dart">
+          <div class="card-head">
+            <span class="card-title">lib/services/task_service.dart</span>
+            <span class="card-source">Task Management</span>
+          </div>
+          <p class="card-desc">Owns the task list (seed data) and addTask(). Shared by both screens.</p>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code>// TaskService
+
+import &#39;../models/member.dart&#39;;
+import &#39;../models/task.dart&#39;;
+
+class TaskService {
+  List&lt;Task&gt; tasks = [
+    Task(
+      title: &#39;Task1&#39;,
+      durationInHours: 5,
+      members: [Member.alex, Member.daniel],
+    ),
+    Task(
+      title: &#39;Design Backend Flow&#39;,
+      durationInHours: 10,
+      members: [Member.noah, Member.mia],
+    ),
+    Task(
+      title: &#39;Design Frontend&#39;,
+      durationInHours: 23,
+      members: [Member.ethan],
+    ),
+  ];
+
+  void addTask(Task task) {
+    tasks.add(task);
+  }
+}</code></pre>
+          </div>
+        </article>
+        <article class="card" id="tm-ui-theme-dart">
+          <div class="card-head">
+            <span class="card-title">lib/ui/theme.dart</span>
+            <span class="card-source">Task Management</span>
+          </div>
+          <p class="card-desc">Global style constants: AppTexts sizes, AppColors.main.</p>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code>import &#39;package:flutter/material.dart&#39;;
+
+class AppTexts {
+
+  static double small = 12;
+   static double normal = 18;
+   static double large = 35;
+}
+
+class AppColors {
+
+  static Color main = Colors.blue;
+}</code></pre>
+          </div>
+        </article>
+        <article class="card" id="tm-ui-screens-tasks_screen-dart">
+          <div class="card-head">
+            <span class="card-title">lib/ui/screens/tasks_screen.dart</span>
+            <span class="card-source">Task Management</span>
+          </div>
+          <p class="card-desc">Home screen: ListView.builder of tasks, total-hours getter, + button that awaits push then setState.</p>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code>// TasksScreen
+import &#39;package:flutter/material.dart&#39;;
+import &#39;../../models/task.dart&#39;;
+import &#39;../../services/task_service.dart&#39;;
+import &#39;../widgets/chips/duration_chip.dart&#39;;
+import &#39;task_form/task_form_screen.dart&#39;;
+
+class TasksScreen extends StatefulWidget {
+  final TaskService taskService;
+
+  TasksScreen({super.key, required this.taskService});
+
+  @override
+  State&lt;TasksScreen&gt; createState() =&gt; _TasksScreenState();
+}
+
+class _TasksScreenState extends State&lt;TasksScreen&gt; {
+  int get totalDuration {
+    int totalHours = 0;
+    for (final task in widget.taskService.tasks) {
+      totalHours = totalHours + task.durationInHours;
+    }
+    return totalHours;
+  }
+
+  void TaskForm() async {
+    await Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =&gt; TaskFormScreen(taskService: widget.taskService),
+      ),
+    );
+    setState(() {});
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tasks = widget.taskService.tasks;
+
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+        title: Row(
+          children: [
+            Text(&#39;Tasks App&#39;),
+            SizedBox(width: 25),
+            DurationChip(durationInHours: totalDuration),
+          ],
+        ),
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: ListView.builder(
+              padding: EdgeInsets.all(16),
+              itemCount: tasks.length,
+              itemBuilder: (context, index) {
+                Task task = tasks[index];
+
+                return Container(
+                  margin: EdgeInsets.all(10),
+                  padding: EdgeInsets.all(16),
+                  decoration: BoxDecoration(
+                    color: Color.fromARGB(255, 232, 231, 231),
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(task.title, style: TextStyle(fontSize: 18)),
+
+                            SizedBox(),
+
+                            Row(
+                              children: [
+                                for (final member in task.members)
+                                  Padding(
+                                    padding: EdgeInsets.all(10),
+                                    child: CircleAvatar(
+                                      radius: 18,
+                                      backgroundImage: AssetImage(
+                                        member.imagePath,
+                                      ),
+                                    ),
+                                  ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                      DurationChip(durationInHours: task.durationInHours),
+                    ],
+                  ),
+                );
+              },
+            ),
+          ),
+          Align(
+            alignment: Alignment.centerRight,
+            child: Padding(
+              padding: EdgeInsets.all(14),
+              child: ElevatedButton(
+                onPressed: TaskForm,
+                style: ElevatedButton.styleFrom(
+                  shape: CircleBorder(),
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  padding: EdgeInsets.all(26),
+                ),
+                child: Icon(Icons.add),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}</code></pre>
+          </div>
+        </article>
+        <article class="card" id="tm-ui-screens-task_form-task_form_screen-dart">
+          <div class="card-head">
+            <span class="card-title">lib/ui/screens/task_form/task_form_screen.dart</span>
+            <span class="card-source">Task Management</span>
+          </div>
+          <p class="card-desc">Form screen: controllers, validators, member multi-select, addTask + pop.</p>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code>// TaskFormScreen
+import &#39;package:flutter/material.dart&#39;;
+import &#39;../../../models/member.dart&#39;;
+import &#39;../../../models/task.dart&#39;;
+import &#39;../../../services/task_service.dart&#39;;
+
+class TaskFormScreen extends StatefulWidget {
+  final TaskService taskService;
+
+  const TaskFormScreen({super.key, required this.taskService});
+
+  @override
+  State&lt;TaskFormScreen&gt; createState() =&gt; _TaskFormScreenState();
+}
+
+class _TaskFormScreenState extends State&lt;TaskFormScreen&gt; {
+  final _formKey = GlobalKey&lt;FormState&gt;();
+  final _titleController = TextEditingController();
+  final _durationController = TextEditingController();
+  final List&lt;Member&gt; selectMember = [];
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _durationController.dispose();
+    super.dispose();
+  }
+
+  void createTask() {
+    if (_formKey.currentState!.validate()) {
+      final newTask = Task(
+        title: _titleController.text,
+        durationInHours: int.parse(_durationController.text),
+        members: List.from(selectMember),
+      );
+      widget.taskService.addTask(newTask);
+      Navigator.pop(context);
+    }
+  }
+
+  void pickMember(Member member) {
+    setState(() {
+      if (selectMember.contains(member)) {
+        selectMember.remove(member);
+      } else {
+        selectMember.add(member);
+      }
+    });
+  }
+
+  String? checkTitleTasks(String? value) {
+    if (value == null || value.isEmpty) {
+      return &#39;Enter a task title&#39;;
+    }
+    return null;
+  }
+
+  String? checkDurationHours(String? value) {
+    if (value == null || value.isEmpty) return &#39;Enter a number of hours&#39;;
+
+    int? hour = int.tryParse(value);
+    if (hour == null) return &#39;Enter a number of hours&#39;;
+    if (hour &lt; 1 || hour &gt; 30) {
+      return &#39;Enter a duration between 1 and 30 hours&#39;;
+    }
+    return null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Colors.blue,
+        foregroundColor: Colors.white,
+        title: const Text(&#39;Create a new task&#39;),
+      ),
+      body: Form(
+        key: _formKey,
+        child: ListView(
+          padding: EdgeInsets.all(10),
+          children: [
+            TextFormField(
+              controller: _titleController,
+              maxLength: 50,
+              decoration: const InputDecoration(labelText: &#39;Tasks title&#39;),
+              validator: checkTitleTasks,
+            ),
+
+            SizedBox(),
+
+            TextFormField(
+              controller: _durationController,
+              maxLength: 50,
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(labelText: &#39;Task duration in hours&#39;),
+              validator: checkDurationHours,
+            ),
+
+            SizedBox(),
+
+            Text(
+              &#39;Assigned members (${selectMember.length} selected)&#39;,
+              style: TextStyle(fontSize: 12),
+            ),
+
+            SizedBox(),
+
+            for (final member in Member.values)
+              Padding(
+                padding: EdgeInsets.all(10),
+                child: ListTile(
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  tileColor: selectMember.contains(member)
+                      ? const Color.fromARGB(255, 107, 180, 240)
+                      : const Color.fromARGB(255, 213, 212, 212),
+                  leading: CircleAvatar(
+                    radius: 16,
+                    backgroundImage: AssetImage(member.imagePath),
+                  ),
+                  title: Text(member.name),
+                  onTap: () =&gt; pickMember(member),
+                ),
+              ),
+            SizedBox(),
+            SizedBox(
+              width: double.infinity,
+              height: 45,
+              child: ElevatedButton(
+                onPressed: createTask,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.blue,
+                  foregroundColor: Colors.white,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                ),
+                child: Text(&#39;Create Task&#39;),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre>
+          </div>
+        </article>
+        <article class="card" id="tm-ui-widgets-button-app_button-dart">
+          <div class="card-head">
+            <span class="card-title">lib/ui/widgets/button/app_button.dart</span>
+            <span class="card-source">Task Management</span>
+          </div>
+          <p class="card-desc">Reusable themed OutlinedButton.</p>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code>import &#39;package:flutter/material.dart&#39;;
+import &#39;../../theme.dart&#39;;
+
+///
+/// Button rendering for the whole application
+///
+class AppButton extends StatelessWidget {
+  final String text;
+  final VoidCallback? onPressed;
+
+  const AppButton({
+    super.key,
+    required this.text,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        backgroundColor: AppColors.main,
+        padding: const EdgeInsets.symmetric(vertical: 20),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+      onPressed: onPressed,
+      child: Text(text, style: TextStyle(fontSize: AppTexts.normal, color: Colors.white),),
+    );
+  }
+}</code></pre>
+          </div>
+        </article>
+        <article class="card" id="tm-ui-widgets-chips-duration_chip-dart">
+          <div class="card-head">
+            <span class="card-title">lib/ui/widgets/chips/duration_chip.dart</span>
+            <span class="card-source">Task Management</span>
+          </div>
+          <p class="card-desc">Reusable chip; color getter green/orange/red by hours.</p>
+          <div class="code-wrap">
+            <button class="copy-btn">Copy</button>
+            <pre><code>import &#39;package:flutter/material.dart&#39;;
+
+///
+/// A chip to display duration
+///
+class DurationChip extends StatelessWidget {
+  DurationChip({super.key, required this.durationInHours});
+  int durationInHours;
+
+  Color get backgroundColorHours {
+    if (durationInHours &lt; 10) {
+      return Colors.green;
+    }
+    if (durationInHours &gt;= 10 &amp;&amp; durationInHours &lt;= 20) {
+      return Colors.orange;
+    }
+    return Colors.red;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: EdgeInsets.all(8),
+      decoration: BoxDecoration(
+        color: backgroundColorHours,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Text(
+        &#39;$durationInHours h&#39;,
+        style: TextStyle(
+          color: Colors.black,
+          fontWeight: FontWeight.bold,
+          fontSize: 12,
+        ),
+      ),
+    );
+  }
+}</code></pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PRACTICE 1 -->
+    <section id="trips-overview" class="section">
+      <div class="section-header">
+        <h3>Main Practice 1 &mdash; Trips App (Full Solution)</h3>
+        <span class="section-tag">study-pack / practice-1</span>
+      </div>
+      <div class="preview-box" style="margin-bottom:16px;">
+        <div class="preview-label">Expected UI <span>list screen &bull; form &bull; errors &bull; UML</span></div>
+        <div class="preview-stage pr-shots">
+          <figure><img src="assets/practice-1/1-list-screen.png" alt="list"><figcaption>List screen</figcaption></figure>
+          <figure><img src="assets/practice-1/2-form.png" alt="form"><figcaption>Form</figcaption></figure>
+          <figure><img src="assets/practice-1/10-form-errors.png" alt="errors"><figcaption>Validation errors</figcaption></figure>
+          <figure><img src="assets/practice-1/12-selected-members.png" alt="selected"><figcaption>Multi-select</figcaption></figure>
+          <figure><img src="assets/practice-1/3-uml.png" alt="uml"><figcaption>UML</figcaption></figure>
+          <figure><img src="assets/practice-1/4-tile.png" alt="tile"><figcaption>Tile</figcaption></figure>
+        </div>
+      </div>
+      <details class="pr-instr"><summary>&#128203; Full instructions (INSTRUCTIONS.md)</summary><pre># Practice 1 – `Trips App`
+
+Rules and project setup: see **[README.md](README.md)**.
+
+The goal of this app is to manage trips and assign them to travelers.
+The app has 2 screens: the **Trips screen** (all trips) and the **Trip form** (to add a trip).
+
+| Trips screen | Trip form |
+|:---:|:---:|
+| ![Trips screen](images/1-list-screen.png) | ![Trip form](images/2-form.png) |
+
+## A – Model and service (5 pts)
+
+- **Q1 (5 pts)** – Update the model so it matches this UML diagram:
+
+![UML diagram](images/3-uml.png)
+
+A `Trip` has a `destination`, a `durationInDays` and a list of `travelers`. `Traveler` is an enum (already provided in `models/traveler.dart`).
+
+In the diagram: `Trip` has `String destination`, `int durationInDays` and `travelers` (zero or more `Traveler`). `Traveler` has `String name` and `String imagePath`.
+
+### `TripService` (`services/trip_service.dart`)
+
+The list of trips is handled by a `TripService`, not by the screens:
+
+| Member | Description |
+|---|---|
+| `trips` | All the trips. Start with a few trips as mock data. |
+| `addTrip(Trip trip)` | Adds a trip to the list. |
+
+- Create **one** `TripService` in `main.dart`, and pass it to the screens that need it (constructor parameter).
+- The screens read and add trips **through the service**: they do not keep their own list of trips.
+
+## B – Trips screen (50 pts)
+
+- **Q1 (5 pts)** – The Trips screen displays all trips of the `TripService`.
+
+The header of the screen shows the title `Trips App`.
+
+- **Q2 (5 pts)** – The trip tile displays the trip information: destination, travelers and duration.
+
+![Trip tile](images/4-tile.png)
+
+The destination is at the top left of the tile, the travelers are under it, and the duration is on the right.
+
+- **Q3 (15 pts)** – The duration chip (`widgets/chips/duration_chip.dart`) displays the duration with a background color. It must be a **reusable widget**.
+
+The chip text is the number of days, a space and `D`, for example `7 D`.
+
+| Duration | Background color |
+|---|---|
+| Less than 5 days | green |
+| 5 to 10 days (both included) | orange |
+| More than 10 days | red |
+
+![3 D chip](images/6-chip-green.png) ![7 D chip](images/13-chip-orange.png) ![12 D chip](images/5-chip-red.png)
+
+- **Q4 (10 pts)** – The travelers assigned to the trip are displayed below the destination.
+
+![Trip travelers](images/7-members.png)
+
+Each traveler is shown as a round avatar (the image at `imagePath`), side by side.
+
+- **Q5 (10 pts)** – The total duration of all trips is displayed in the header.
+
+![Total duration in the header](images/8-total-duration.png)
+
+The total is next to the title `Trips App`. It uses the same duration chip as the tiles (same text, for example `22 D`, and same colors).
+
+- **Q6 (5 pts)** – Clicking the **+** button opens the Trip form. When going back to the Trips screen, the new trip is added (if one was created).
+
+![The + button opens the Trip form](images/9-add-button.png)
+
+The **+** button is a round button at the bottom right of the Trips screen.
+
+## C – Trip form (45 pts)
+
+![Trip form with errors](images/10-form-errors.png)
+
+The header of the form shows a back arrow and the title `Create a new trip`. From top to bottom, the form has:
+
+1. a text field with the label `Trip destination`
+2. a text field with the label `Trip duration in days`
+3. the travelers
+4. the `Create Trip` button, at the bottom
+
+Both text fields accept at most 50 characters (they show a `0/50` counter).
+
+- **Q1 (5 pts)** – The trip destination must not be empty.
+- **Q2 (5 pts)** – The duration (days) must be an integer between 1 and 20.
+
+| Input | Rule | Error message |
+|---|---|---|
+| Destination | Not empty | `Enter a trip destination` |
+| Duration | An integer | `Enter a number of days` |
+| | Between 1 and 20 | `Enter a duration between 1 and 20 days` |
+
+- **Q3 (10 pts)** – The form displays each traveler in a tile.
+
+![Traveler tiles](images/11-member-tiles.png)
+
+Each tile shows the avatar and the name of the traveler. All six travelers are displayed: Alex, Daniel, Ethan, Jacob, Noah and Mia.
+
+- **Q4 (20 pts)** – The user can select and unselect travelers. The form displays the number of selected travelers.
+
+![Selected travelers](images/12-selected-members.png)
+
+Clicking a tile selects or unselects the traveler. A selected tile has a light blue background, the other tiles have a light grey background. Above the tiles, the number is written like this: `Assigned travelers (2 selected)`.
+
+Selecting travelers is optional: a trip can have none.
+
+- **Q5 (5 pts)** – Clicking **Create Trip**: if an input is not valid, display the errors and stay on the form. Otherwise, add the new trip to the `TripService` and go back to the Trips screen, which now shows the new trip.
+
+## Flutter reference
+
+```dart
+// 1. Chip: display information, such as the duration of a trip
+Chip(
+  label: Text(&quot;Female&quot;),
+  backgroundColor: Colors.pink.shade100,
+);
+
+// 2. CircleAvatar with an AssetImage: display an avatar
+CircleAvatar(
+  radius: 25,
+  backgroundImage: AssetImage(imagePath),
+),
+
+// 3. Navigation: open a screen, wait until it is closed, then close it
+await Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) =&gt; const ColorScreen()),
+);
+Navigator.pop(context);
+```</pre></details>
+      <div class="grid grid-single">
+        <article class="card" id="trips-main-dart"><div class="card-head"><span class="card-title">lib/main.dart</span><span class="card-source">Trips App &mdash; solution</span></div><p class="card-desc">Entry point: creates ONE service and injects it into the list screen.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+import &#39;services/trip_service.dart&#39;;
+import &#39;ui/screens/trips_screen.dart&#39;;
+
+void main() {
+  // One service for the whole app, so every screen uses the same list
+  final service = TripService();
+
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: TripsScreen(service: service),
+    ),
+  );
+}</code></pre></div></article>
+        <article class="card" id="trips-models-traveler-dart"><div class="card-head"><span class="card-title">lib/models/traveler.dart</span><span class="card-source">Trips App &mdash; solution</span></div><p class="card-desc">Model / enum.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>enum Traveler {
+  alex(name: &quot;Alex&quot;, imagePath: &#39;assets/avatars/Alex.png&#39;),
+  daniel(name: &quot;Daniel&quot;, imagePath: &#39;assets/avatars/Daniel.png&#39;),
+  ethan(name: &quot;Ethan&quot;, imagePath: &#39;assets/avatars/Ethan.png&#39;),
+  jacob(name: &quot;Jacob&quot;, imagePath: &#39;assets/avatars/Jacob.png&#39;),
+  noah(name: &quot;Noah&quot;, imagePath: &#39;assets/avatars/Noah.png&#39;),
+  mia(name: &quot;Mia&quot;, imagePath: &#39;assets/avatars/Mia.png&#39;),
+  ;
+
+  const Traveler({required this.name, required this.imagePath});
+
+  final String name;
+  final String imagePath;
+}</code></pre></div></article>
+        <article class="card" id="trips-models-trip-dart"><div class="card-head"><span class="card-title">lib/models/trip.dart</span><span class="card-source">Trips App &mdash; solution</span></div><p class="card-desc">Model / enum.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;traveler.dart&#39;;
+
+class Trip {
+  final String destination;
+
+  final int durationInDays;
+
+  final List&lt;Traveler&gt; travelers;
+
+  Trip({
+    required this.destination,
+    required this.durationInDays,
+    required this.travelers,
+  });
+}</code></pre></div></article>
+        <article class="card" id="trips-services-trip_service-dart"><div class="card-head"><span class="card-title">lib/services/trip_service.dart</span><span class="card-source">Trips App &mdash; solution</span></div><p class="card-desc">Service: owns the list + add method (shared by both screens).</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;../models/traveler.dart&#39;;
+import &#39;../models/trip.dart&#39;;
+
+class TripService {
+  final List&lt;Trip&gt; trips = [
+    Trip(
+      destination: &#39;Kampot&#39;,
+      durationInDays: 3,
+      travelers: [Traveler.alex, Traveler.daniel],
+    ),
+    Trip(
+      destination: &#39;Bangkok&#39;,
+      durationInDays: 7,
+      travelers: [Traveler.mia, Traveler.noah, Traveler.ethan],
+    ),
+    Trip(destination: &#39;Japan&#39;, durationInDays: 12, travelers: [Traveler.jacob]),
+  ];
+
+  void addTrip(Trip trip) {
+    trips.add(trip);
+  }
+}</code></pre></div></article>
+        <article class="card" id="trips-ui-screens-trip_form-trip_form_screen-dart"><div class="card-head"><span class="card-title">lib/ui/screens/trip_form/trip_form_screen.dart</span><span class="card-source">Trips App &mdash; solution</span></div><p class="card-desc">Form screen: controllers, validators, multi-select, add to service + pop.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+import &#39;../../../models/traveler.dart&#39;;
+import &#39;../../../models/trip.dart&#39;;
+import &#39;../../theme.dart&#39;;
+import &#39;../../widgets/button/app_button.dart&#39;;
+
+class TripFormScreen extends StatefulWidget {
+  const TripFormScreen({super.key});
+
+  @override
+  State&lt;TripFormScreen&gt; createState() =&gt; _TripFormScreenState();
+}
+
+class _TripFormScreenState extends State&lt;TripFormScreen&gt; {
+  final formKey = GlobalKey&lt;FormState&gt;();
+  final destinationController = TextEditingController();
+  final durationController = TextEditingController();
+  final List&lt;Traveler&gt; selectedTravelers = [];
+
+  @override
+  void dispose() {
+    destinationController.dispose();
+    durationController.dispose();
+    super.dispose();
+  }
+
+  String? validateDestination(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return &#39;Enter a trip destination&#39;;
+    }
+    return null;
+  }
+
+  String? validateDuration(String? value) {
+    final int? duration = int.tryParse(value ?? &#39;&#39;);
+    if (duration == null) {
+      return &#39;Enter a number of days&#39;;
+    }
+    if (duration &lt; 1 || duration &gt; 20) {
+      return &#39;Enter a duration between 1 and 20 days&#39;;
+    }
+    return null;
+  }
+
+  void onTravelerTap(Traveler traveler) {
+    setState(() {
+      if (selectedTravelers.contains(traveler)) {
+        selectedTravelers.remove(traveler);
+      } else {
+        selectedTravelers.add(traveler);
+      }
+    });
+  }
+
+  void onCreatePressed() {
+    if (!formKey.currentState!.validate()) {
+      return;
+    }
+
+    final newTrip = Trip(
+      destination: destinationController.text.trim(),
+      durationInDays: int.parse(durationController.text),
+      travelers: selectedTravelers,
+    );
+    Navigator.pop(context, newTrip);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: AppColors.main,
+        foregroundColor: Colors.white,
+        title: const Text(&#39;Create a new trip&#39;),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Form(
+          key: formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                controller: destinationController,
+                maxLength: 50,
+                decoration: const InputDecoration(
+                  labelText: &#39;Trip destination&#39;,
+                ),
+                validator: validateDestination,
+              ),
+              TextFormField(
+                controller: durationController,
+                maxLength: 50,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: &#39;Trip duration in days&#39;,
+                ),
+                validator: validateDuration,
+              ),
+              Text(&#39;Assigned travelers (${selectedTravelers.length} selected)&#39;),
+              const SizedBox(height: 8),
+              // A ListView inside a Column needs Expanded to get a height
+              Expanded(
+                child: ListView.builder(
+                  itemCount: Traveler.values.length,
+                  itemBuilder: (context, index) {
+                    final traveler = Traveler.values[index];
+                    final isSelected = selectedTravelers.contains(traveler);
+
+                    return Card(
+                      color: isSelected
+                          ? Colors.blue.shade200
+                          : Colors.grey.shade200,
+                      elevation: 0,
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          backgroundImage: AssetImage(traveler.imagePath),
+                        ),
+                        title: Text(traveler.name),
+                        onTap: () =&gt; onTravelerTap(traveler),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 8),
+              AppButton(text: &#39;Create Trip&#39;, onPressed: onCreatePressed),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre></div></article>
+        <article class="card" id="trips-ui-screens-trips-trip_tile-dart"><div class="card-head"><span class="card-title">lib/ui/screens/trips/trip_tile.dart</span><span class="card-source">Trips App &mdash; solution</span></div><p class="card-desc">Reusable tile: title, avatars row, duration chip.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+import &#39;../../../models/trip.dart&#39;;
+import &#39;../../theme.dart&#39;;
+import &#39;../../widgets/chips/duration_chip.dart&#39;;
+
+class TripTile extends StatelessWidget {
+  const TripTile({super.key, required this.trip});
+
+  final Trip trip;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: Colors.grey.shade200,
+      elevation: 0,
+      child: ListTile(
+        title: Text(
+          trip.destination,
+          style: TextStyle(fontSize: AppTexts.normal),
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            children: [
+              for (final traveler in trip.travelers)
+                CircleAvatar(
+                  radius: 25,
+                  backgroundImage: AssetImage(traveler.imagePath),
+                ),
+            ],
+          ),
+        ),
+        trailing: DurationChip(duration: trip.durationInDays),
+      ),
+    );
+  }
+}</code></pre></div></article>
+        <article class="card" id="trips-ui-screens-trips_screen-dart"><div class="card-head"><span class="card-title">lib/ui/screens/trips_screen.dart</span><span class="card-source">Trips App &mdash; solution</span></div><p class="card-desc">List screen: ListView of items, total getter, + button awaits push then setState.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+import &#39;../../models/trip.dart&#39;;
+import &#39;../../services/trip_service.dart&#39;;
+import &#39;../theme.dart&#39;;
+import &#39;../widgets/chips/duration_chip.dart&#39;;
+import &#39;trip_form/trip_form_screen.dart&#39;;
+import &#39;trips/trip_tile.dart&#39;;
+
+class TripsScreen extends StatefulWidget {
+  const TripsScreen({super.key, required this.service});
+
+  final TripService service;
+
+  @override
+  State&lt;TripsScreen&gt; createState() =&gt; _TripsScreenState();
+}
+
+class _TripsScreenState extends State&lt;TripsScreen&gt; {
+  int get totalDuration {
+    int total = 0;
+    for (final trip in widget.service.trips) {
+      total = total + trip.durationInDays;
+    }
+    return total;
+  }
+
+  Future&lt;void&gt; onAddPressed() async {
+    final Trip? newTrip = await Navigator.push&lt;Trip&gt;(
+      context,
+      MaterialPageRoute(builder: (context) =&gt; const TripFormScreen()),
+    );
+
+    // null means that the user went back with the arrow
+    if (newTrip == null) {
+      return;
+    }
+
+    setState(() {
+      widget.service.addTrip(newTrip);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: AppColors.main,
+        foregroundColor: Colors.white,
+        title: Row(
+          children: [
+            const Text(&#39;Trips App&#39;),
+            const SizedBox(width: 12),
+            DurationChip(duration: totalDuration),
+          ],
+        ),
+      ),
+      body: ListView.builder(
+        // The extra space at the bottom keeps the + button off the last tile
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+        itemCount: widget.service.trips.length,
+        itemBuilder: (context, index) {
+          final trip = widget.service.trips[index];
+          return TripTile(trip: trip);
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: AppColors.main,
+        foregroundColor: Colors.white,
+        shape: const CircleBorder(),
+        tooltip: &#39;Add&#39;,
+        onPressed: onAddPressed,
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre></div></article>
+        <article class="card" id="trips-ui-theme-dart"><div class="card-head"><span class="card-title">lib/ui/theme.dart</span><span class="card-source">Trips App &mdash; solution</span></div><p class="card-desc">Global style constants (AppTexts, AppColors).</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+class AppTexts {
+
+  static double small = 12;
+   static double normal = 18;
+   static double large = 35;
+}
+
+class AppColors {
+
+  static Color main = Colors.blue;
+}</code></pre></div></article>
+        <article class="card" id="trips-ui-widgets-button-app_button-dart"><div class="card-head"><span class="card-title">lib/ui/widgets/button/app_button.dart</span><span class="card-source">Trips App &mdash; solution</span></div><p class="card-desc">Reusable themed button.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+import &#39;../../theme.dart&#39;;
+
+///
+/// Button rendering for the whole application
+///
+class AppButton extends StatelessWidget {
+  final String text;
+  final VoidCallback? onPressed;
+
+  const AppButton({
+    super.key,
+    required this.text,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        backgroundColor: AppColors.main,
+        padding: const EdgeInsets.symmetric(vertical: 20),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+      onPressed: onPressed,
+      child: Text(text, style: TextStyle(fontSize: AppTexts.normal, color: Colors.white),),
+    );
+  }
+}</code></pre></div></article>
+        <article class="card" id="trips-ui-widgets-chips-duration_chip-dart"><div class="card-head"><span class="card-title">lib/ui/widgets/chips/duration_chip.dart</span><span class="card-source">Trips App &mdash; solution</span></div><p class="card-desc">Reusable chip: text + color getter by threshold.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+///
+/// A chip to display duration
+///
+class DurationChip extends StatelessWidget {
+  const DurationChip({super.key, required this.duration});
+
+  final int duration;
+
+  Color get color {
+    if (duration &lt; 5) {
+      return Colors.green;
+    }
+    if (duration &lt;= 10) {
+      return Colors.orange;
+    }
+    return Colors.red;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Chip(
+      label: Text(&#39;$duration D&#39;),
+      backgroundColor: color,
+      side: BorderSide.none,
+      shape: const StadiumBorder(),
+    );
+  }
+}</code></pre></div></article>
+      </div>
+    </section>
+    <!-- PRACTICE 2 -->
+    <section id="recipes-overview" class="section">
+      <div class="section-header">
+        <h3>Main Practice 2 &mdash; Recipes App (Full Solution)</h3>
+        <span class="section-tag">study-pack / practice-2</span>
+      </div>
+      <div class="preview-box" style="margin-bottom:16px;">
+        <div class="preview-label">Expected UI <span>list screen &bull; form &bull; errors &bull; UML</span></div>
+        <div class="preview-stage pr-shots">
+          <figure><img src="assets/practice-2/1-list-screen.png" alt="list"><figcaption>List screen</figcaption></figure>
+          <figure><img src="assets/practice-2/2-form.png" alt="form"><figcaption>Form</figcaption></figure>
+          <figure><img src="assets/practice-2/10-form-errors.png" alt="errors"><figcaption>Validation errors</figcaption></figure>
+          <figure><img src="assets/practice-2/12-selected-members.png" alt="selected"><figcaption>Multi-select</figcaption></figure>
+          <figure><img src="assets/practice-2/3-uml.png" alt="uml"><figcaption>UML</figcaption></figure>
+          <figure><img src="assets/practice-2/4-tile.png" alt="tile"><figcaption>Tile</figcaption></figure>
+        </div>
+      </div>
+      <details class="pr-instr"><summary>&#128203; Full instructions (INSTRUCTIONS.md)</summary><pre># Practice 2 – `Recipes App`
+
+Rules and project setup: see **[README.md](README.md)**.
+
+The goal of this app is to manage recipes and assign them to cooks.
+The app has 2 screens: the **Recipes screen** (all recipes) and the **Recipe form** (to add a recipe).
+
+| Recipes screen | Recipe form |
+|:---:|:---:|
+| ![Recipes screen](images/1-list-screen.png) | ![Recipe form](images/2-form.png) |
+
+## A – Model and service (5 pts)
+
+- **Q1 (5 pts)** – Update the model so it matches this UML diagram:
+
+![UML diagram](images/3-uml.png)
+
+A `Recipe` has a `name` (`String`), a `durationInMinutes` (`int`) and a list of `cooks`. `Cook` is an enum (already provided in `models/cook.dart`).
+
+### `RecipeService` (`services/recipe_service.dart`)
+
+The list of recipes is handled by a `RecipeService`, not by the screens:
+
+| Member | Description |
+|---|---|
+| `recipes` | All the recipes. Start with a few recipes as mock data. |
+| `addRecipe(Recipe recipe)` | Adds a recipe to the list. |
+
+- Create **one** `RecipeService` in `main.dart`, and pass it to the screens that need it (constructor parameter).
+- The screens read and add recipes **through the service**: they do not keep their own list of recipes.
+
+## B – Recipes screen (50 pts)
+
+- **Q1 (5 pts)** – The Recipes screen (`RecipesScreen`) displays all recipes of the `RecipeService`. The header title is `Recipes App`.
+
+- **Q2 (5 pts)** – The recipe tile displays the recipe information: name, cooks and duration.
+
+![Recipe tile](images/4-tile.png)
+
+The trash icon in the images belongs to the bonus. It is not part of this question.
+
+- **Q3 (15 pts)** – The duration chip (`widgets/chips/duration_chip.dart`) displays the duration with a background color. It must be a **reusable widget**. The chip text is the number of minutes followed by `MIN`, for example `45 MIN`.
+
+| Duration | Background color |
+|---|---|
+| Less than 30 min | green |
+| 30 min to 60 min (both included) | orange |
+| More than 60 min | red |
+
+![15 MIN chip](images/6-chip-green.png) ![45 MIN chip](images/13-chip-orange.png) ![90 MIN chip](images/5-chip-red.png)
+
+- **Q4 (10 pts)** – The cooks assigned to the recipe are displayed below the name, with their avatars.
+
+![Recipe cooks](images/7-members.png)
+
+- **Q5 (10 pts)** – The total duration of all recipes is displayed in the header, next to the title `Recipes App`, with the duration chip (for example `150 MIN`).
+
+![Total duration in the header](images/8-total-duration.png)
+
+- **Q6 (5 pts)** – Clicking the **+** button opens the Recipe form (`RecipeFormScreen`), with the title `Create a new recipe`. When going back to the Recipes screen, the new recipe is added (if one was created).
+
+![The + button opens the Recipe form](images/9-add-button.png)
+
+## C – Recipe form (45 pts)
+
+![Recipe form with errors](images/10-form-errors.png)
+
+- **Q1 (5 pts)** – The recipe name must not be empty. The label of this field is `Recipe name` (maximum 50 characters).
+- **Q2 (5 pts)** – The duration (minutes) must be an integer between 5 and 120. The label of this field is `Recipe duration in minutes` (maximum 50 characters).
+
+| Input | Rule | Error message |
+|---|---|---|
+| Name | Not empty | `Enter a recipe name` |
+| Duration | An integer | `Enter a number of minutes` |
+| | Between 5 and 120 | `Enter a duration between 5 and 120 minutes` |
+
+- **Q3 (10 pts)** – The form displays each cook in a tile, with the avatar and the name: Alex, Daniel, Ethan, Jacob, Noah and Mia.
+
+![Cook tiles](images/11-member-tiles.png)
+
+- **Q4 (20 pts)** – The user can select and unselect cooks. The form displays the number of selected cooks, for example `Assigned cooks (2 selected)`. Clicking a tile selects or unselects the cook. A selected tile has a light blue background, the other tiles have a light grey background.
+
+  Selecting cooks is optional: a recipe can have none.
+
+![Selected cooks](images/12-selected-members.png)
+
+- **Q5 (5 pts)** – Clicking **Create Recipe**: if an input is not valid, display the errors and stay on the form. Otherwise, add the new recipe to the `RecipeService` and go back to the Recipes screen, which now shows the new recipe.
+
+## Bonus (0 pts)
+
+This question is optional.
+
+- **Delete a recipe**: add an `Icons.delete` button on the recipe tile. Clicking it removes the recipe with `removeRecipe(Recipe recipe)` of the `RecipeService`, and the Recipes screen (including the total duration) is updated.
+
+## Flutter reference
+
+```dart
+// 1. Chip: display information, such as the duration of a recipe
+Chip(
+  label: Text(&quot;Female&quot;),
+  backgroundColor: Colors.pink.shade100,
+);
+
+// 2. CircleAvatar with an AssetImage: display an avatar
+CircleAvatar(
+  radius: 25,
+  backgroundImage: AssetImage(imagePath),
+),
+
+// 3. Navigation: open a screen, wait until it is closed, then close it
+await Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) =&gt; const ColorScreen()),
+);
+Navigator.pop(context);
+```</pre></details>
+      <div class="grid grid-single">
+        <article class="card" id="recipes-main-dart"><div class="card-head"><span class="card-title">lib/main.dart</span><span class="card-source">Recipes App &mdash; solution</span></div><p class="card-desc">Entry point: creates ONE service and injects it into the list screen.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+import &#39;services/recipe_service.dart&#39;;
+import &#39;ui/screens/recipes_screen.dart&#39;;
+
+void main() {
+  // One service for the whole app, so every screen uses the same list
+  final service = RecipeService();
+
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: RecipesScreen(service: service),
+    ),
+  );
+}</code></pre></div></article>
+        <article class="card" id="recipes-models-cook-dart"><div class="card-head"><span class="card-title">lib/models/cook.dart</span><span class="card-source">Recipes App &mdash; solution</span></div><p class="card-desc">Model / enum.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>enum Cook {
+  alex(name: &quot;Alex&quot;, imagePath: &#39;assets/avatars/Alex.png&#39;),
+  daniel(name: &quot;Daniel&quot;, imagePath: &#39;assets/avatars/Daniel.png&#39;),
+  ethan(name: &quot;Ethan&quot;, imagePath: &#39;assets/avatars/Ethan.png&#39;),
+  jacob(name: &quot;Jacob&quot;, imagePath: &#39;assets/avatars/Jacob.png&#39;),
+  noah(name: &quot;Noah&quot;, imagePath: &#39;assets/avatars/Noah.png&#39;),
+  mia(name: &quot;Mia&quot;, imagePath: &#39;assets/avatars/Mia.png&#39;),
+  ;
+
+  const Cook({required this.name, required this.imagePath});
+
+  final String name;
+  final String imagePath;
+}</code></pre></div></article>
+        <article class="card" id="recipes-models-recipe-dart"><div class="card-head"><span class="card-title">lib/models/recipe.dart</span><span class="card-source">Recipes App &mdash; solution</span></div><p class="card-desc">Model / enum.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;cook.dart&#39;;
+
+class Recipe {
+  final String name;
+  final int durationInMinutes;
+  final List&lt;Cook&gt; cooks;
+
+  Recipe({
+    required this.name,
+    required this.durationInMinutes,
+    required this.cooks,
+  });
+}</code></pre></div></article>
+        <article class="card" id="recipes-services-recipe_service-dart"><div class="card-head"><span class="card-title">lib/services/recipe_service.dart</span><span class="card-source">Recipes App &mdash; solution</span></div><p class="card-desc">Service: owns the list + add method (shared by both screens).</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;../models/cook.dart&#39;;
+import &#39;../models/recipe.dart&#39;;
+
+class RecipeService {
+  final List&lt;Recipe&gt; recipes = [
+    Recipe(name: &#39;Fruit salad&#39;, durationInMinutes: 15, cooks: [Cook.alex]),
+    Recipe(
+      name: &#39;Fried rice&#39;,
+      durationInMinutes: 45,
+      cooks: [Cook.daniel, Cook.mia],
+    ),
+    Recipe(
+      name: &#39;Beef stew&#39;,
+      durationInMinutes: 90,
+      cooks: [Cook.ethan, Cook.jacob, Cook.noah],
+    ),
+  ];
+
+  void addRecipe(Recipe recipe) {
+    recipes.add(recipe);
+  }
+
+  // Bonus
+  void removeRecipe(Recipe recipe) {
+    recipes.remove(recipe);
+  }
+}</code></pre></div></article>
+        <article class="card" id="recipes-ui-screens-recipe_form-recipe_form_screen-dart"><div class="card-head"><span class="card-title">lib/ui/screens/recipe_form/recipe_form_screen.dart</span><span class="card-source">Recipes App &mdash; solution</span></div><p class="card-desc">Form screen: controllers, validators, multi-select, add to service + pop.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+import &#39;../../../models/cook.dart&#39;;
+import &#39;../../../models/recipe.dart&#39;;
+import &#39;../../theme.dart&#39;;
+import &#39;../../widgets/button/app_button.dart&#39;;
+
+class RecipeFormScreen extends StatefulWidget {
+  const RecipeFormScreen({super.key});
+
+  @override
+  State&lt;RecipeFormScreen&gt; createState() =&gt; _RecipeFormScreenState();
+}
+
+class _RecipeFormScreenState extends State&lt;RecipeFormScreen&gt; {
+  final formKey = GlobalKey&lt;FormState&gt;();
+  final nameController = TextEditingController();
+  final durationController = TextEditingController();
+  final List&lt;Cook&gt; selectedCooks = [];
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    durationController.dispose();
+    super.dispose();
+  }
+
+  String? validateName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return &#39;Enter a recipe name&#39;;
+    }
+    return null;
+  }
+
+  String? validateDuration(String? value) {
+    final int? duration = int.tryParse(value ?? &#39;&#39;);
+    if (duration == null) {
+      return &#39;Enter a number of minutes&#39;;
+    }
+    if (duration &lt; 5 || duration &gt; 120) {
+      return &#39;Enter a duration between 5 and 120 minutes&#39;;
+    }
+    return null;
+  }
+
+  void onCookTap(Cook cook) {
+    setState(() {
+      if (selectedCooks.contains(cook)) {
+        selectedCooks.remove(cook);
+      } else {
+        selectedCooks.add(cook);
+      }
+    });
+  }
+
+  void onCreatePressed() {
+    if (!formKey.currentState!.validate()) {
+      return;
+    }
+
+    final newRecipe = Recipe(
+      name: nameController.text.trim(),
+      durationInMinutes: int.parse(durationController.text),
+      cooks: selectedCooks,
+    );
+    Navigator.pop(context, newRecipe);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: AppColors.main,
+        foregroundColor: Colors.white,
+        title: const Text(&#39;Create a new recipe&#39;),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Form(
+          key: formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                controller: nameController,
+                maxLength: 50,
+                decoration: const InputDecoration(labelText: &#39;Recipe name&#39;),
+                validator: validateName,
+              ),
+              TextFormField(
+                controller: durationController,
+                maxLength: 50,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: &#39;Recipe duration in minutes&#39;,
+                ),
+                validator: validateDuration,
+              ),
+              Text(&#39;Assigned cooks (${selectedCooks.length} selected)&#39;),
+              const SizedBox(height: 8),
+              // A ListView inside a Column needs Expanded to get a height
+              Expanded(
+                child: ListView.builder(
+                  itemCount: Cook.values.length,
+                  itemBuilder: (context, index) {
+                    final cook = Cook.values[index];
+                    final isSelected = selectedCooks.contains(cook);
+
+                    return Card(
+                      color: isSelected
+                          ? Colors.blue.shade200
+                          : Colors.grey.shade200,
+                      elevation: 0,
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          backgroundImage: AssetImage(cook.imagePath),
+                        ),
+                        title: Text(cook.name),
+                        onTap: () =&gt; onCookTap(cook),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 8),
+              AppButton(text: &#39;Create Recipe&#39;, onPressed: onCreatePressed),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre></div></article>
+        <article class="card" id="recipes-ui-screens-recipes-recipe_tile-dart"><div class="card-head"><span class="card-title">lib/ui/screens/recipes/recipe_tile.dart</span><span class="card-source">Recipes App &mdash; solution</span></div><p class="card-desc">Reusable tile: title, avatars row, duration chip.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+import &#39;../../../models/recipe.dart&#39;;
+import &#39;../../theme.dart&#39;;
+import &#39;../../widgets/chips/duration_chip.dart&#39;;
+
+class RecipeTile extends StatelessWidget {
+  const RecipeTile({super.key, required this.recipe, required this.onDelete});
+
+  final Recipe recipe;
+
+  // Bonus
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: Colors.grey.shade200,
+      elevation: 0,
+      child: ListTile(
+        title: Text(recipe.name, style: TextStyle(fontSize: AppTexts.normal)),
+        subtitle: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            children: [
+              for (final cook in recipe.cooks)
+                CircleAvatar(
+                  radius: 25,
+                  backgroundImage: AssetImage(cook.imagePath),
+                ),
+            ],
+          ),
+        ),
+        // Without the bonus: trailing: DurationChip(duration: recipe.durationInMinutes),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DurationChip(duration: recipe.durationInMinutes),
+            // Bonus
+            IconButton(
+              icon: const Icon(Icons.delete),
+              tooltip: &#39;Delete recipe&#39;,
+              onPressed: onDelete,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre></div></article>
+        <article class="card" id="recipes-ui-screens-recipes_screen-dart"><div class="card-head"><span class="card-title">lib/ui/screens/recipes_screen.dart</span><span class="card-source">Recipes App &mdash; solution</span></div><p class="card-desc">List screen: ListView of items, total getter, + button awaits push then setState.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+import &#39;../../models/recipe.dart&#39;;
+import &#39;../../services/recipe_service.dart&#39;;
+import &#39;../theme.dart&#39;;
+import &#39;../widgets/chips/duration_chip.dart&#39;;
+import &#39;recipe_form/recipe_form_screen.dart&#39;;
+import &#39;recipes/recipe_tile.dart&#39;;
+
+class RecipesScreen extends StatefulWidget {
+  const RecipesScreen({super.key, required this.service});
+
+  final RecipeService service;
+
+  @override
+  State&lt;RecipesScreen&gt; createState() =&gt; _RecipesScreenState();
+}
+
+class _RecipesScreenState extends State&lt;RecipesScreen&gt; {
+  int get totalDuration {
+    int total = 0;
+    for (final recipe in widget.service.recipes) {
+      total = total + recipe.durationInMinutes;
+    }
+    return total;
+  }
+
+  Future&lt;void&gt; onAddPressed() async {
+    final Recipe? newRecipe = await Navigator.push&lt;Recipe&gt;(
+      context,
+      MaterialPageRoute(builder: (context) =&gt; const RecipeFormScreen()),
+    );
+
+    // null means that the user went back with the arrow
+    if (newRecipe == null) {
+      return;
+    }
+
+    setState(() {
+      widget.service.addRecipe(newRecipe);
+    });
+  }
+
+  // Bonus
+  void onDeletePressed(Recipe recipe) {
+    setState(() {
+      widget.service.removeRecipe(recipe);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: AppColors.main,
+        foregroundColor: Colors.white,
+        title: Row(
+          children: [
+            const Text(&#39;Recipes App&#39;),
+            const SizedBox(width: 12),
+            DurationChip(duration: totalDuration),
+          ],
+        ),
+      ),
+      body: ListView.builder(
+        // The extra space at the bottom keeps the + button off the last tile
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+        itemCount: widget.service.recipes.length,
+        itemBuilder: (context, index) {
+          final recipe = widget.service.recipes[index];
+          return RecipeTile(
+            recipe: recipe,
+            // Bonus
+            onDelete: () =&gt; onDeletePressed(recipe),
+          );
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: AppColors.main,
+        foregroundColor: Colors.white,
+        shape: const CircleBorder(),
+        tooltip: &#39;Add&#39;,
+        onPressed: onAddPressed,
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre></div></article>
+        <article class="card" id="recipes-ui-theme-dart"><div class="card-head"><span class="card-title">lib/ui/theme.dart</span><span class="card-source">Recipes App &mdash; solution</span></div><p class="card-desc">Global style constants (AppTexts, AppColors).</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+class AppTexts {
+
+  static double small = 12;
+   static double normal = 18;
+   static double large = 35;
+}
+
+class AppColors {
+
+  static Color main = Colors.blue;
+}</code></pre></div></article>
+        <article class="card" id="recipes-ui-widgets-button-app_button-dart"><div class="card-head"><span class="card-title">lib/ui/widgets/button/app_button.dart</span><span class="card-source">Recipes App &mdash; solution</span></div><p class="card-desc">Reusable themed button.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+import &#39;../../theme.dart&#39;;
+
+///
+/// Button rendering for the whole application
+///
+class AppButton extends StatelessWidget {
+  final String text;
+  final VoidCallback? onPressed;
+
+  const AppButton({
+    super.key,
+    required this.text,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        backgroundColor: AppColors.main,
+        padding: const EdgeInsets.symmetric(vertical: 20),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+      onPressed: onPressed,
+      child: Text(text, style: TextStyle(fontSize: AppTexts.normal, color: Colors.white),),
+    );
+  }
+}</code></pre></div></article>
+        <article class="card" id="recipes-ui-widgets-chips-duration_chip-dart"><div class="card-head"><span class="card-title">lib/ui/widgets/chips/duration_chip.dart</span><span class="card-source">Recipes App &mdash; solution</span></div><p class="card-desc">Reusable chip: text + color getter by threshold.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+///
+/// A chip to display duration
+///
+class DurationChip extends StatelessWidget {
+  const DurationChip({super.key, required this.duration});
+
+  final int duration;
+
+  Color get color {
+    if (duration &lt; 30) {
+      return Colors.green;
+    }
+    if (duration &lt;= 60) {
+      return Colors.orange;
+    }
+    return Colors.red;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Chip(
+      label: Text(&#39;$duration MIN&#39;),
+      backgroundColor: color,
+      side: BorderSide.none,
+      shape: const StadiumBorder(),
+    );
+  }
+}</code></pre></div></article>
+      </div>
+    </section>
+    <!-- PRACTICE 3 -->
+    <section id="clinic-overview" class="section">
+      <div class="section-header">
+        <h3>Main Practice 3 &mdash; Clinic App (Full Solution)</h3>
+        <span class="section-tag">study-pack / practice-3</span>
+      </div>
+      <div class="preview-box" style="margin-bottom:16px;">
+        <div class="preview-label">Expected UI <span>list screen &bull; form &bull; errors &bull; UML</span></div>
+        <div class="preview-stage pr-shots">
+          <figure><img src="assets/practice-3/1-list-screen.png" alt="list"><figcaption>List screen</figcaption></figure>
+          <figure><img src="assets/practice-3/2-form.png" alt="form"><figcaption>Form</figcaption></figure>
+          <figure><img src="assets/practice-3/10-form-errors.png" alt="errors"><figcaption>Validation errors</figcaption></figure>
+          <figure><img src="assets/practice-3/12-selected-members.png" alt="selected"><figcaption>Multi-select</figcaption></figure>
+          <figure><img src="assets/practice-3/3-uml.png" alt="uml"><figcaption>UML</figcaption></figure>
+          <figure><img src="assets/practice-3/4-tile.png" alt="tile"><figcaption>Tile</figcaption></figure>
+        </div>
+      </div>
+      <details class="pr-instr"><summary>&#128203; Full instructions (INSTRUCTIONS.md)</summary><pre># Practice 3 – `Clinic App`
+
+Rules and project setup: see **[README.md](README.md)**.
+
+The goal of this app is to manage appointments and assign them to doctors.
+The app has 2 screens: the **Appointments screen** (all appointments) and the **Appointment form** (to add an appointment).
+
+| Appointments screen | Appointment form |
+|:---:|:---:|
+| ![Appointments screen](images/1-list-screen.png) | ![Appointment form](images/2-form.png) |
+
+## A – Model and service (5 pts)
+
+- **Q1 (5 pts)** – Update the model so it matches this UML diagram:
+
+![UML diagram](images/3-uml.png)
+
+An `Appointment` has a `patientName` (`String`), a `durationInMinutes` (`int`) and a list of `doctors` (`List&lt;Doctor&gt;`). `Doctor` is an enum (already provided in `models/doctor.dart`), with a `name` and an `imagePath`.
+
+### `AppointmentService` (`services/appointment_service.dart`)
+
+The list of appointments is handled by an `AppointmentService`, not by the screens:
+
+| Member | Description |
+|---|---|
+| `appointments` | All the appointments. Start with a few appointments as mock data. |
+| `addAppointment(Appointment appointment)` | Adds an appointment to the list. |
+
+- Create **one** `AppointmentService` in `main.dart`, and pass it to the screens that need it (constructor parameter).
+- The screens read and add appointments **through the service**: they do not keep their own list of appointments.
+
+## B – Appointments screen (50 pts)
+
+- **Q1 (5 pts)** – The Appointments screen displays all appointments of the `AppointmentService`. The header title is `Clinic App`.
+
+- **Q2 (5 pts)** – The appointment tile displays the appointment information: patient name, doctors and duration.
+
+![Appointment tile](images/4-tile.png)
+
+- **Q3 (15 pts)** – The duration chip (`widgets/chips/duration_chip.dart`) displays the duration with a background color. It must be a **reusable widget**. The chip text is the number of minutes, a space and `MIN`, for example `30 MIN`.
+
+| Duration | Background color |
+|---|---|
+| Less than 20 min | green |
+| 20 min to 40 min (both included) | orange |
+| More than 40 min | red |
+
+![15 MIN chip](images/6-chip-green.png) ![30 MIN chip](images/13-chip-orange.png) ![45 MIN chip](images/5-chip-red.png)
+
+- **Q4 (10 pts)** – The doctors assigned to the appointment are displayed below the patient name, as their avatars.
+
+![Appointment doctors](images/7-members.png)
+
+- **Q5 (10 pts)** – The total duration of all appointments is displayed in the header, next to the title `Clinic App`, in a duration chip (same text and colors as in Q3).
+
+![Total duration in the header](images/8-total-duration.png)
+
+- **Q6 (5 pts)** – Clicking the **+** button (floating button, bottom right) opens the Appointment form. When going back to the Appointments screen, the new appointment is added (if one was created).
+
+![The + button opens the Appointment form](images/9-add-button.png)
+
+## C – Appointment form (45 pts)
+
+The form has the title `Create a new appointment` with a back arrow, two text fields labelled `Patient name` and `Appointment duration in minutes` (at most 50 characters each), the list of doctors, and a `Create Appointment` button at the bottom.
+
+![Appointment form with errors](images/10-form-errors.png)
+
+- **Q1 (5 pts)** – The patient name (field `Patient name`) must not be empty.
+- **Q2 (5 pts)** – The duration (field `Appointment duration in minutes`) must be an integer between 10 and 90.
+
+| Input | Rule | Error message |
+|---|---|---|
+| Patient name | Not empty | `Enter a patient name` |
+| Duration | An integer | `Enter a number of minutes` |
+| | Between 10 and 90 | `Enter a duration between 10 and 90 minutes` |
+
+- **Q3 (10 pts)** – The form displays each doctor in a tile, with the doctor&#39;s avatar and name: Alex, Daniel, Ethan, Jacob, Noah and Mia.
+
+![Doctor tiles](images/11-member-tiles.png)
+
+- **Q4 (20 pts)** – The user can select and unselect doctors (click on a tile). The form displays the number of selected doctors, for example `Assigned doctors (2 selected)`. A selected tile has a light blue background, the other tiles a light grey one.
+
+Selecting doctors is optional: an appointment can have none.
+
+![Selected doctors](images/12-selected-members.png)
+
+- **Q5 (5 pts)** – Clicking **Create Appointment**: if an input is not valid, display the errors and stay on the form. Otherwise, add the new appointment to the `AppointmentService` and go back to the Appointments screen, which now shows the new appointment.
+
+## Bonus (0 pts)
+
+Optional: do it only when everything above works.
+
+**Edit an appointment.**
+
+- Clicking an appointment tile on the Appointments screen opens the same form, pre-filled with the patient name, the duration and the selected doctors of this appointment.
+- In this case, the form title is `Edit appointment` and the button is `Save`. The input rules and error messages stay the same.
+- Clicking **Save** with valid inputs replaces the old appointment with the new one (same position in the list) and goes back to the Appointments screen, which shows the change and the new total duration. Going back with the back arrow changes nothing.
+- Add this method to the `AppointmentService`:
+
+| Member | Description |
+|---|---|
+| `updateAppointment(Appointment oldAppointment, Appointment newAppointment)` | Replaces `oldAppointment` with `newAppointment` in the list. |
+
+## Flutter reference
+
+```dart
+// 1. Chip: display information, such as the duration of an appointment
+Chip(
+  label: Text(&quot;Female&quot;),
+  backgroundColor: Colors.pink.shade100,
+);
+
+// 2. CircleAvatar with an AssetImage: display an avatar
+CircleAvatar(
+  radius: 25,
+  backgroundImage: AssetImage(imagePath),
+),
+
+// 3. Navigation: open a screen, wait until it is closed, then close it
+await Navigator.push(
+  context,
+  MaterialPageRoute(builder: (context) =&gt; const ColorScreen()),
+);
+Navigator.pop(context);
+```</pre></details>
+      <div class="grid grid-single">
+        <article class="card" id="clinic-main-dart"><div class="card-head"><span class="card-title">lib/main.dart</span><span class="card-source">Clinic App &mdash; solution</span></div><p class="card-desc">Entry point: creates ONE service and injects it into the list screen.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+import &#39;services/appointment_service.dart&#39;;
+import &#39;ui/screens/appointments_screen.dart&#39;;
+
+void main() {
+  // One service for the whole app, so every screen uses the same list
+  final service = AppointmentService();
+
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: AppointmentsScreen(service: service),
+    ),
+  );
+}</code></pre></div></article>
+        <article class="card" id="clinic-models-appointment-dart"><div class="card-head"><span class="card-title">lib/models/appointment.dart</span><span class="card-source">Clinic App &mdash; solution</span></div><p class="card-desc">Model / enum.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;doctor.dart&#39;;
+
+class Appointment {
+  final String patientName;
+  final int durationInMinutes;
+  final List&lt;Doctor&gt; doctors;
+
+  Appointment({
+    required this.patientName,
+    required this.durationInMinutes,
+    required this.doctors,
+  });
+}</code></pre></div></article>
+        <article class="card" id="clinic-models-doctor-dart"><div class="card-head"><span class="card-title">lib/models/doctor.dart</span><span class="card-source">Clinic App &mdash; solution</span></div><p class="card-desc">Model / enum.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>enum Doctor {
+  alex(name: &quot;Alex&quot;, imagePath: &#39;assets/avatars/Alex.png&#39;),
+  daniel(name: &quot;Daniel&quot;, imagePath: &#39;assets/avatars/Daniel.png&#39;),
+  ethan(name: &quot;Ethan&quot;, imagePath: &#39;assets/avatars/Ethan.png&#39;),
+  jacob(name: &quot;Jacob&quot;, imagePath: &#39;assets/avatars/Jacob.png&#39;),
+  noah(name: &quot;Noah&quot;, imagePath: &#39;assets/avatars/Noah.png&#39;),
+  mia(name: &quot;Mia&quot;, imagePath: &#39;assets/avatars/Mia.png&#39;),
+  ;
+
+  const Doctor({required this.name, required this.imagePath});
+
+  final String name;
+  final String imagePath;
+}</code></pre></div></article>
+        <article class="card" id="clinic-services-appointment_service-dart"><div class="card-head"><span class="card-title">lib/services/appointment_service.dart</span><span class="card-source">Clinic App &mdash; solution</span></div><p class="card-desc">Service: owns the list + add method (shared by both screens).</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;../models/appointment.dart&#39;;
+import &#39;../models/doctor.dart&#39;;
+
+class AppointmentService {
+  final List&lt;Appointment&gt; appointments = [
+    Appointment(
+      patientName: &#39;Sokha&#39;,
+      durationInMinutes: 15,
+      doctors: [Doctor.alex],
+    ),
+    Appointment(
+      patientName: &#39;Dara&#39;,
+      durationInMinutes: 30,
+      doctors: [Doctor.daniel, Doctor.mia],
+    ),
+    Appointment(
+      patientName: &#39;Bopha&#39;,
+      durationInMinutes: 45,
+      doctors: [Doctor.ethan, Doctor.jacob, Doctor.noah],
+    ),
+  ];
+
+  void addAppointment(Appointment appointment) {
+    appointments.add(appointment);
+  }
+
+  // Bonus
+  void updateAppointment(
+    Appointment oldAppointment,
+    Appointment newAppointment,
+  ) {
+    final int index = appointments.indexOf(oldAppointment);
+    appointments[index] = newAppointment;
+  }
+}</code></pre></div></article>
+        <article class="card" id="clinic-ui-screens-appointment_form-appointment_form_screen-dart"><div class="card-head"><span class="card-title">lib/ui/screens/appointment_form/appointment_form_screen.dart</span><span class="card-source">Clinic App &mdash; solution</span></div><p class="card-desc">Form screen: controllers, validators, multi-select, add to service + pop.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+import &#39;../../../models/doctor.dart&#39;;
+import &#39;../../../models/appointment.dart&#39;;
+import &#39;../../theme.dart&#39;;
+import &#39;../../widgets/button/app_button.dart&#39;;
+
+class AppointmentFormScreen extends StatefulWidget {
+  const AppointmentFormScreen({super.key, this.oldAppointment});
+
+  // Bonus: null when the user creates a new appointment
+  final Appointment? oldAppointment;
+
+  @override
+  State&lt;AppointmentFormScreen&gt; createState() =&gt; _AppointmentFormScreenState();
+}
+
+class _AppointmentFormScreenState extends State&lt;AppointmentFormScreen&gt; {
+  final formKey = GlobalKey&lt;FormState&gt;();
+  final patientNameController = TextEditingController();
+  final durationController = TextEditingController();
+  final List&lt;Doctor&gt; selectedDoctors = [];
+
+  // Bonus
+  @override
+  void initState() {
+    super.initState();
+    final oldAppointment = widget.oldAppointment;
+    if (oldAppointment != null) {
+      patientNameController.text = oldAppointment.patientName;
+      durationController.text = &#39;${oldAppointment.durationInMinutes}&#39;;
+      // Copy the doctors, so the back arrow leaves the old appointment unchanged
+      selectedDoctors.addAll(oldAppointment.doctors);
+    }
+  }
+
+  // Bonus
+  bool get isEditing =&gt; widget.oldAppointment != null;
+
+  @override
+  void dispose() {
+    patientNameController.dispose();
+    durationController.dispose();
+    super.dispose();
+  }
+
+  String? validatePatientName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return &#39;Enter a patient name&#39;;
+    }
+    return null;
+  }
+
+  String? validateDuration(String? value) {
+    final int? duration = int.tryParse(value ?? &#39;&#39;);
+    if (duration == null) {
+      return &#39;Enter a number of minutes&#39;;
+    }
+    if (duration &lt; 10 || duration &gt; 90) {
+      return &#39;Enter a duration between 10 and 90 minutes&#39;;
+    }
+    return null;
+  }
+
+  void onDoctorTap(Doctor doctor) {
+    setState(() {
+      if (selectedDoctors.contains(doctor)) {
+        selectedDoctors.remove(doctor);
+      } else {
+        selectedDoctors.add(doctor);
+      }
+    });
+  }
+
+  void onCreatePressed() {
+    if (!formKey.currentState!.validate()) {
+      return;
+    }
+
+    final newAppointment = Appointment(
+      patientName: patientNameController.text.trim(),
+      durationInMinutes: int.parse(durationController.text),
+      doctors: selectedDoctors,
+    );
+    Navigator.pop(context, newAppointment);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: AppColors.main,
+        foregroundColor: Colors.white,
+        title: Text(
+          isEditing ? &#39;Edit appointment&#39; : &#39;Create a new appointment&#39;,
+        ),
+      ),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Form(
+          key: formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                controller: patientNameController,
+                maxLength: 50,
+                decoration: const InputDecoration(labelText: &#39;Patient name&#39;),
+                validator: validatePatientName,
+              ),
+              TextFormField(
+                controller: durationController,
+                maxLength: 50,
+                keyboardType: TextInputType.number,
+                decoration: const InputDecoration(
+                  labelText: &#39;Appointment duration in minutes&#39;,
+                ),
+                validator: validateDuration,
+              ),
+              Text(&#39;Assigned doctors (${selectedDoctors.length} selected)&#39;),
+              const SizedBox(height: 8),
+              // A ListView inside a Column needs Expanded to get a height
+              Expanded(
+                child: ListView.builder(
+                  itemCount: Doctor.values.length,
+                  itemBuilder: (context, index) {
+                    final doctor = Doctor.values[index];
+                    final isSelected = selectedDoctors.contains(doctor);
+
+                    return Card(
+                      color: isSelected
+                          ? Colors.blue.shade200
+                          : Colors.grey.shade200,
+                      elevation: 0,
+                      child: ListTile(
+                        leading: CircleAvatar(
+                          backgroundImage: AssetImage(doctor.imagePath),
+                        ),
+                        title: Text(doctor.name),
+                        onTap: () =&gt; onDoctorTap(doctor),
+                      ),
+                    );
+                  },
+                ),
+              ),
+              const SizedBox(height: 8),
+              AppButton(
+                text: isEditing ? &#39;Save&#39; : &#39;Create Appointment&#39;,
+                onPressed: onCreatePressed,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}</code></pre></div></article>
+        <article class="card" id="clinic-ui-screens-appointments-appointment_tile-dart"><div class="card-head"><span class="card-title">lib/ui/screens/appointments/appointment_tile.dart</span><span class="card-source">Clinic App &mdash; solution</span></div><p class="card-desc">Reusable tile: title, avatars row, duration chip.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+import &#39;../../../models/appointment.dart&#39;;
+import &#39;../../theme.dart&#39;;
+import &#39;../../widgets/chips/duration_chip.dart&#39;;
+
+class AppointmentTile extends StatelessWidget {
+  const AppointmentTile({
+    super.key,
+    required this.appointment,
+    required this.onTap,
+  });
+
+  final Appointment appointment;
+
+  // Bonus
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      color: Colors.grey.shade200,
+      elevation: 0,
+      child: ListTile(
+        // Bonus
+        onTap: onTap,
+        title: Text(
+          appointment.patientName,
+          style: TextStyle(fontSize: AppTexts.normal),
+        ),
+        subtitle: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Wrap(
+            spacing: 12,
+            runSpacing: 8,
+            children: [
+              for (final doctor in appointment.doctors)
+                CircleAvatar(
+                  radius: 25,
+                  backgroundImage: AssetImage(doctor.imagePath),
+                ),
+            ],
+          ),
+        ),
+        trailing: DurationChip(duration: appointment.durationInMinutes),
+      ),
+    );
+  }
+}</code></pre></div></article>
+        <article class="card" id="clinic-ui-screens-appointments_screen-dart"><div class="card-head"><span class="card-title">lib/ui/screens/appointments_screen.dart</span><span class="card-source">Clinic App &mdash; solution</span></div><p class="card-desc">List screen: ListView of items, total getter, + button awaits push then setState.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+import &#39;../../models/appointment.dart&#39;;
+import &#39;../../services/appointment_service.dart&#39;;
+import &#39;../theme.dart&#39;;
+import &#39;../widgets/chips/duration_chip.dart&#39;;
+import &#39;appointment_form/appointment_form_screen.dart&#39;;
+import &#39;appointments/appointment_tile.dart&#39;;
+
+class AppointmentsScreen extends StatefulWidget {
+  const AppointmentsScreen({super.key, required this.service});
+
+  final AppointmentService service;
+
+  @override
+  State&lt;AppointmentsScreen&gt; createState() =&gt; _AppointmentsScreenState();
+}
+
+class _AppointmentsScreenState extends State&lt;AppointmentsScreen&gt; {
+  int get totalDuration {
+    int total = 0;
+    for (final appointment in widget.service.appointments) {
+      total = total + appointment.durationInMinutes;
+    }
+    return total;
+  }
+
+  Future&lt;void&gt; onAddPressed() async {
+    final Appointment? newAppointment = await Navigator.push&lt;Appointment&gt;(
+      context,
+      MaterialPageRoute(builder: (context) =&gt; const AppointmentFormScreen()),
+    );
+
+    // null means that the user went back with the arrow
+    if (newAppointment == null) {
+      return;
+    }
+
+    setState(() {
+      widget.service.addAppointment(newAppointment);
+    });
+  }
+
+  // Bonus
+  Future&lt;void&gt; onEditPressed(Appointment oldAppointment) async {
+    final Appointment? newAppointment = await Navigator.push&lt;Appointment&gt;(
+      context,
+      MaterialPageRoute(
+        builder: (context) =&gt;
+            AppointmentFormScreen(oldAppointment: oldAppointment),
+      ),
+    );
+
+    if (newAppointment == null) {
+      return;
+    }
+
+    setState(() {
+      widget.service.updateAppointment(oldAppointment, newAppointment);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: AppColors.main,
+        foregroundColor: Colors.white,
+        title: Row(
+          children: [
+            const Text(&#39;Clinic App&#39;),
+            const SizedBox(width: 12),
+            DurationChip(duration: totalDuration),
+          ],
+        ),
+      ),
+      body: ListView.builder(
+        // The extra space at the bottom keeps the + button off the last tile
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+        itemCount: widget.service.appointments.length,
+        itemBuilder: (context, index) {
+          final appointment = widget.service.appointments[index];
+          return AppointmentTile(
+            appointment: appointment,
+            // Bonus
+            onTap: () =&gt; onEditPressed(appointment),
+          );
+        },
+      ),
+      floatingActionButton: FloatingActionButton(
+        backgroundColor: AppColors.main,
+        foregroundColor: Colors.white,
+        shape: const CircleBorder(),
+        tooltip: &#39;Add&#39;,
+        onPressed: onAddPressed,
+        child: const Icon(Icons.add),
+      ),
+    );
+  }
+}</code></pre></div></article>
+        <article class="card" id="clinic-ui-theme-dart"><div class="card-head"><span class="card-title">lib/ui/theme.dart</span><span class="card-source">Clinic App &mdash; solution</span></div><p class="card-desc">Global style constants (AppTexts, AppColors).</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+class AppTexts {
+
+  static double small = 12;
+   static double normal = 18;
+   static double large = 35;
+}
+
+class AppColors {
+
+  static Color main = Colors.blue;
+}</code></pre></div></article>
+        <article class="card" id="clinic-ui-widgets-button-app_button-dart"><div class="card-head"><span class="card-title">lib/ui/widgets/button/app_button.dart</span><span class="card-source">Clinic App &mdash; solution</span></div><p class="card-desc">Reusable themed button.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+import &#39;../../theme.dart&#39;;
+
+///
+/// Button rendering for the whole application
+///
+class AppButton extends StatelessWidget {
+  final String text;
+  final VoidCallback? onPressed;
+
+  const AppButton({
+    super.key,
+    required this.text,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return OutlinedButton(
+      style: OutlinedButton.styleFrom(
+        backgroundColor: AppColors.main,
+        padding: const EdgeInsets.symmetric(vertical: 20),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+        ),
+      ),
+      onPressed: onPressed,
+      child: Text(text, style: TextStyle(fontSize: AppTexts.normal, color: Colors.white),),
+    );
+  }
+}</code></pre></div></article>
+        <article class="card" id="clinic-ui-widgets-chips-duration_chip-dart"><div class="card-head"><span class="card-title">lib/ui/widgets/chips/duration_chip.dart</span><span class="card-source">Clinic App &mdash; solution</span></div><p class="card-desc">Reusable chip: text + color getter by threshold.</p><div class="code-wrap"><button class="copy-btn">Copy</button><pre><code>import &#39;package:flutter/material.dart&#39;;
+
+///
+/// A chip to display duration
+///
+class DurationChip extends StatelessWidget {
+  const DurationChip({super.key, required this.duration});
+
+  final int duration;
+
+  Color get color {
+    if (duration &lt; 20) {
+      return Colors.green;
+    }
+    if (duration &lt;= 40) {
+      return Colors.orange;
+    }
+    return Colors.red;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Chip(
+      label: Text(&#39;$duration MIN&#39;),
+      backgroundColor: color,
+      side: BorderSide.none,
+      shape: const StadiumBorder(),
+    );
+  }
+}</code></pre></div></article>
+      </div>
+    </section>
   </main>
 
   <script>
@@ -1536,6 +4047,75 @@
       modalEventList.appendChild(div);
       modalBackdrop.classList.add('hidden');
     };
+
+    // 12. Tasks App (shared service) demo
+    function chipColor(h) { return h < 10 ? '#4caf50' : h <= 20 ? '#ff9800' : '#f44336'; }
+    function chipHtml(h) { return `<span class="tk-chip" style="background:${chipColor(h)}">${h} h</span>`; }
+    const MEMBERS = ['Alex','Daniel','Ethan','Jacob','Noah','Mia'];
+    const taskService = { tasks: [
+      { title: 'Task1', hours: 5, members: ['Alex','Daniel'] },
+      { title: 'Design Backend Flow', hours: 10, members: ['Noah','Mia'] },
+      { title: 'Design Frontend', hours: 23, members: ['Ethan'] },
+    ]};
+    let selectMember = [];
+    const tkLog = document.getElementById('tkLog');
+    function renderTasks() {
+      const total = taskService.tasks.reduce((s, t) => s + t.hours, 0);
+      const tot = document.getElementById('tkTotal');
+      tot.textContent = total + ' h'; tot.style.background = chipColor(total);
+      document.getElementById('tkItems').innerHTML = taskService.tasks.map(t => `
+        <div style="background:#e8e7e7;border-radius:12px;padding:10px;margin:6px;display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-size:14px;">${t.title}</div>
+            <div style="display:flex;gap:4px;margin-top:4px;">${t.members.map(m => `<span class="tk-avatar" title="${m}">${m[0]}</span>`).join('')}</div></div>
+          ${chipHtml(t.hours)}</div>`).join('');
+    }
+    function renderMembers() {
+      document.getElementById('tkSelCount').textContent = `Assigned members (${selectMember.length} selected)`;
+      document.getElementById('tkMembers').innerHTML = MEMBERS.map(m => `
+        <div data-mem="${m}" style="cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 8px;margin:4px 0;border-radius:10px;background:${selectMember.includes(m) ? '#6bb4f0' : '#d5d4d4'};">
+          <span class="tk-avatar">${m[0]}</span>${m}</div>`).join('');
+      document.querySelectorAll('[data-mem]').forEach(el => el.onclick = () => {
+        const m = el.dataset.mem;
+        selectMember = selectMember.includes(m) ? selectMember.filter(x => x !== m) : [...selectMember, m];
+        renderMembers();
+      });
+    }
+    const tkListEl = document.getElementById('tkList'), tkFormEl = document.getElementById('tkForm');
+    document.getElementById('tkAdd').onclick = () => {
+      selectMember = [];
+      ['tkTitle','tkHours','tkTitleErr','tkHoursErr'].forEach(id => { const e = document.getElementById(id); e.value !== undefined ? e.value = '' : 0; e.textContent = ''; });
+      renderMembers();
+      tkListEl.classList.add('hidden'); tkFormEl.classList.remove('hidden');
+      tkLog.textContent = 'await Navigator.push(TaskFormScreen(taskService)) … waiting';
+    };
+    document.getElementById('tkBack').onclick = () => {
+      tkFormEl.classList.add('hidden'); tkListEl.classList.remove('hidden');
+      tkLog.textContent = 'pop() without adding → setState(){} → nothing changed';
+    };
+    document.getElementById('tkCreate').onclick = () => {
+      const title = document.getElementById('tkTitle').value.trim();
+      const hv = document.getElementById('tkHours').value.trim();
+      const tErr = document.getElementById('tkTitleErr'), hErr = document.getElementById('tkHoursErr');
+      tErr.textContent = title ? '' : 'Enter a task title';
+      const h = /^-?\d+$/.test(hv) ? parseInt(hv, 10) : null;
+      hErr.textContent = !hv || h === null ? 'Enter a number of hours' : (h < 1 || h > 30) ? 'Enter a duration between 1 and 30 hours' : '';
+      if (tErr.textContent || hErr.textContent) return;
+      taskService.tasks.push({ title, hours: h, members: [...selectMember] });
+      tkFormEl.classList.add('hidden'); tkListEl.classList.remove('hidden');
+      renderTasks();
+      tkLog.textContent = `addTask("${title}") → pop() → await resumes → setState(){} → list & total rebuilt`;
+    };
+    renderTasks();
+
+    // 13. DurationChip slider demo
+    const chipSlider = document.getElementById('chipSlider');
+    function renderChip() {
+      const h = Number(chipSlider.value);
+      const c = document.getElementById('chipDemo');
+      c.textContent = h + ' h'; c.style.background = chipColor(h);
+      document.getElementById('chipRange').textContent = h < 10 ? '< 10 → green' : h <= 20 ? '10–20 → orange' : '> 20 → red';
+    }
+    chipSlider.oninput = renderChip; renderChip();
   </script>
 </body>
 </html>
